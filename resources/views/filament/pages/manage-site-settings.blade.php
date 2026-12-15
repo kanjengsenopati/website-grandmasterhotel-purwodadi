@@ -1,0 +1,490 @@
+<x-filament-panels::page>
+    <style>
+        .gm-settings-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        }
+        .gm-settings-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(31, 38, 44, 0.08);
+            border-radius: 20px;
+            padding: 22px 24px;
+            box-shadow: 0 10px 30px -10px rgba(31, 38, 44, 0.08);
+        }
+        .gm-settings-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .gm-settings-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1F262C;
+            margin: 0;
+        }
+        .gm-settings-sub {
+            font-size: 12.5px;
+            color: #4B5560;
+            margin: 3px 0 0 0;
+        }
+        .gm-active-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(30, 130, 60, 0.12);
+            color: #1E823C;
+            border: 1px solid rgba(30, 130, 60, 0.22);
+        }
+        .gm-theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+        .gm-theme-card {
+            position: relative;
+            display: block;
+            cursor: pointer;
+            border-radius: 16px;
+            padding: 14px;
+            border: 2px solid rgba(31, 38, 44, 0.1);
+            background: #FFFFFF;
+            transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+        }
+        .gm-theme-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(217, 93, 36, 0.45);
+            box-shadow: 0 10px 22px -8px rgba(31, 38, 44, 0.12);
+        }
+        .gm-theme-card.is-selected {
+            border-color: #D95D24;
+            background: #FAF7EE;
+            box-shadow: 0 10px 24px -8px rgba(217, 93, 36, 0.24);
+        }
+        .gm-theme-radio {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .gm-theme-preview {
+            height: 58px;
+            border-radius: 11px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .gm-theme-preview-bar {
+            width: 44px;
+            height: 7px;
+            border-radius: 9999px;
+            opacity: 0.9;
+        }
+        .gm-theme-preview-btn {
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .gm-swatch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .gm-swatches {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .gm-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            display: inline-block;
+        }
+        .gm-selected-tag {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background: #D95D24;
+            color: #FFFFFF;
+        }
+        .gm-theme-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1F262C;
+        }
+        .gm-theme-desc {
+            font-size: 11.5px;
+            color: #4B5560;
+            margin-top: 3px;
+            line-height: 1.35;
+        }
+        .gm-form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+        .gm-col-span-full {
+            grid-column: 1 / -1;
+        }
+        .gm-field-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #1F262C;
+            margin-bottom: 6px;
+        }
+        .gm-req {
+            color: #DC2626;
+            font-size: 11px;
+            font-weight: 500;
+            margin-left: 2px;
+        }
+        .gm-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(31, 38, 44, 0.15);
+            background: #FAF7EE;
+            color: #1F262C;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+        }
+        .gm-input:focus {
+            background: #FFFFFF;
+            border-color: #D95D24;
+            box-shadow: 0 0 0 3px rgba(217, 93, 36, 0.14);
+        }
+        .gm-vis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .gm-vis-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(31, 38, 44, 0.1);
+            background: #FAF7EE;
+            cursor: pointer;
+            transition: border-color 180ms ease, background-color 180ms ease;
+        }
+        .gm-vis-card.is-on {
+            background: #FFFFFF;
+            border-color: rgba(30, 130, 60, 0.35);
+        }
+        .gm-vis-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #1F262C;
+        }
+        .gm-vis-desc {
+            font-size: 11px;
+            color: #4B5560;
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+        .gm-switch {
+            position: relative;
+            width: 42px;
+            height: 24px;
+            border-radius: 9999px;
+            background: #CBD5E1;
+            flex-shrink: 0;
+            transition: background-color 200ms ease;
+        }
+        .gm-switch.is-on {
+            background: #1E823C;
+        }
+        .gm-switch-knob {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: transform 200ms ease;
+        }
+        .gm-switch.is-on .gm-switch-knob {
+            transform: translateX(18px);
+        }
+        .gm-btn-outline {
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(31, 38, 44, 0.18);
+            background: #FFFFFF;
+            color: #1F262C;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .gm-btn-outline:hover {
+            background: #FAF7EE;
+        }
+        .gm-save-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 4px;
+        }
+        .gm-save-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(90deg, #D95D24 0%, #E6743D 100%);
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -6px rgba(217, 93, 36, 0.5);
+            transition: transform 160ms ease, opacity 160ms ease;
+        }
+        .gm-save-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+    </style>
+
+    @php
+        $themeNames = [
+            'grandmaster-signature' => 'Grand Master Signature',
+            'quiet-luxury' => 'Quiet Luxury',
+            'dark-royal' => 'Dark Royal Luxury',
+            'modern-tropical' => 'Modern Tropical Resort',
+        ];
+    @endphp
+
+    <form wire:submit="save" class="gm-settings-wrap">
+        {{-- Kartu 1: Pilihan Dynamic Theme dengan Visual Preview --}}
+        <div class="gm-settings-card">
+            <div class="gm-settings-head">
+                <div>
+                    <h2 class="gm-settings-title">Pilih Tema Tampilan Publik</h2>
+                    <p class="gm-settings-sub">Klik salah satu tema di bawah ini untuk mengubah nuansa warna website Grand Master Hotel Purwodadi secara instan.</p>
+                </div>
+                <span class="gm-active-pill">● Aktif: {{ $themeNames[$active_theme] ?? $active_theme }}</span>
+            </div>
+
+            <div class="gm-theme-grid">
+                <label class="gm-theme-card {{ $active_theme === 'grandmaster-signature' ? 'is-selected' : '' }}">
+                    <input type="radio" wire:model.live="active_theme" value="grandmaster-signature" class="gm-theme-radio">
+                    <div class="gm-theme-preview" style="background: linear-gradient(125deg, #1F262C 0%, #343F49 100%);">
+                        <span class="gm-theme-preview-bar" style="background:#FAF7EE;"></span>
+                        <span class="gm-theme-preview-btn" style="background:#D95D24;color:#FFFFFF;">Pesan WA</span>
+                    </div>
+                    <div class="gm-swatch-row">
+                        <div class="gm-swatches">
+                            <span class="gm-swatch" style="background:#FAF7EE;"></span>
+                            <span class="gm-swatch" style="background:#1F262C;"></span>
+                            <span class="gm-swatch" style="background:#D95D24;"></span>
+                            <span class="gm-swatch" style="background:#1E823C;"></span>
+                        </div>
+                        @if($active_theme === 'grandmaster-signature')
+                            <span class="gm-selected-tag">✓ Dipilih</span>
+                        @endif
+                    </div>
+                    <div class="gm-theme-name">Grand Master Signature</div>
+                    <div class="gm-theme-desc">Default • Fasad Asli (Ivory, Charcoal, Terracotta &amp; Leaf Green)</div>
+                </label>
+
+                <label class="gm-theme-card {{ $active_theme === 'quiet-luxury' ? 'is-selected' : '' }}">
+                    <input type="radio" wire:model.live="active_theme" value="quiet-luxury" class="gm-theme-radio">
+                    <div class="gm-theme-preview" style="background: linear-gradient(125deg, #292524 0%, #57534E 100%);">
+                        <span class="gm-theme-preview-bar" style="background:#FAF8F5;"></span>
+                        <span class="gm-theme-preview-btn" style="background:#B48A4E;color:#FFFFFF;">Pesan WA</span>
+                    </div>
+                    <div class="gm-swatch-row">
+                        <div class="gm-swatches">
+                            <span class="gm-swatch" style="background:#FAF8F5;"></span>
+                            <span class="gm-swatch" style="background:#B48A4E;"></span>
+                            <span class="gm-swatch" style="background:#1C1917;"></span>
+                        </div>
+                        @if($active_theme === 'quiet-luxury')
+                            <span class="gm-selected-tag">✓ Dipilih</span>
+                        @endif
+                    </div>
+                    <div class="gm-theme-name">Quiet Luxury</div>
+                    <div class="gm-theme-desc">Warm Ivory, Deep Charcoal &amp; Champagne Gold</div>
+                </label>
+
+                <label class="gm-theme-card {{ $active_theme === 'dark-royal' ? 'is-selected' : '' }}">
+                    <input type="radio" wire:model.live="active_theme" value="dark-royal" class="gm-theme-radio">
+                    <div class="gm-theme-preview" style="background: linear-gradient(125deg, #06080D 0%, #141923 100%);">
+                        <span class="gm-theme-preview-bar" style="background:#E2E8F0;"></span>
+                        <span class="gm-theme-preview-btn" style="background:#D4AF37;color:#0B0E14;">Pesan WA</span>
+                    </div>
+                    <div class="gm-swatch-row">
+                        <div class="gm-swatches">
+                            <span class="gm-swatch" style="background:#0B0E14;"></span>
+                            <span class="gm-swatch" style="background:#D4AF37;"></span>
+                            <span class="gm-swatch" style="background:#F8FAFC;"></span>
+                        </div>
+                        @if($active_theme === 'dark-royal')
+                            <span class="gm-selected-tag">✓ Dipilih</span>
+                        @endif
+                    </div>
+                    <div class="gm-theme-name">Dark Royal Luxury</div>
+                    <div class="gm-theme-desc">Deep Obsidian/Navy &amp; Metallic Gold</div>
+                </label>
+
+                <label class="gm-theme-card {{ $active_theme === 'modern-tropical' ? 'is-selected' : '' }}">
+                    <input type="radio" wire:model.live="active_theme" value="modern-tropical" class="gm-theme-radio">
+                    <div class="gm-theme-preview" style="background: linear-gradient(125deg, #064E3B 0%, #059669 100%);">
+                        <span class="gm-theme-preview-bar" style="background:#F6FBF9;"></span>
+                        <span class="gm-theme-preview-btn" style="background:#FFFFFF;color:#064E3B;">Pesan WA</span>
+                    </div>
+                    <div class="gm-swatch-row">
+                        <div class="gm-swatches">
+                            <span class="gm-swatch" style="background:#F6FBF9;"></span>
+                            <span class="gm-swatch" style="background:#059669;"></span>
+                            <span class="gm-swatch" style="background:#0F2922;"></span>
+                        </div>
+                        @if($active_theme === 'modern-tropical')
+                            <span class="gm-selected-tag">✓ Dipilih</span>
+                        @endif
+                    </div>
+                    <div class="gm-theme-name">Modern Tropical Resort</div>
+                    <div class="gm-theme-desc">Crisp White, Deep Emerald &amp; Warm Brass</div>
+                </label>
+            </div>
+        </div>
+
+        {{-- Kartu 2: Kontrol Visibilitas Semua Section & Komponen Publik --}}
+        <div class="gm-settings-card">
+            <div class="gm-settings-head">
+                <div>
+                    <h2 class="gm-settings-title">Visibilitas Section &amp; Komponen Website Publik</h2>
+                    <p class="gm-settings-sub">Atur bagian mana saja yang ditampilkan atau disembunyikan pada website publik (otomatis menyinkronkan menu navigasi &amp; footer).</p>
+                </div>
+                <button type="button" wire:click="enableAllVisibility" class="gm-btn-outline">✓ Aktifkan Semua</button>
+            </div>
+
+            <div class="gm-vis-grid">
+                @foreach(\App\Filament\Pages\ManageSiteSettings::VISIBILITY_ITEMS as $visKey => [$visTitle, $visDesc])
+                    @php $isOn = (bool) $this->{$visKey}; @endphp
+                    <label class="gm-vis-card {{ $isOn ? 'is-on' : '' }}">
+                        <input type="checkbox" wire:model.live="{{ $visKey }}" class="gm-theme-radio">
+                        <div>
+                            <div class="gm-vis-title">{{ $visTitle }}</div>
+                            <div class="gm-vis-desc">{{ $visDesc }}</div>
+                        </div>
+                        <span class="gm-switch {{ $isOn ? 'is-on' : '' }}">
+                            <span class="gm-switch-knob"></span>
+                        </span>
+                    </label>
+                @endforeach
+            </div>
+        </div>
+
+        {{-- Kartu 3: Identitas Hotel & WhatsApp (Layout 3 Kolom) --}}
+        <div class="gm-settings-card">
+            <div class="gm-settings-head">
+                <div>
+                    <h2 class="gm-settings-title">Identitas Hotel &amp; WhatsApp Reservasi</h2>
+                    <p class="gm-settings-sub">Informasi kontak resmi yang ditampilkan di website publik dan tujuan pengiriman pesan WhatsApp tamu.</p>
+                </div>
+            </div>
+
+            <div class="gm-form-grid-3">
+                <div>
+                    <label class="gm-field-label">Nama Hotel <span class="gm-req">* (wajib diisi)</span></label>
+                    <input type="text" wire:model="site_name" class="gm-input" required>
+                </div>
+                <div>
+                    <label class="gm-field-label">Nomor WhatsApp Resmi <span class="gm-req">* (wajib diisi)</span></label>
+                    <input type="text" wire:model="whatsapp_number" placeholder="6281234567890" class="gm-input" required>
+                </div>
+                <div>
+                    <label class="gm-field-label">Telepon Hotel</label>
+                    <input type="text" wire:model="hotel_phone" class="gm-input">
+                </div>
+                <div>
+                    <label class="gm-field-label">Email Reservasi</label>
+                    <input type="email" wire:model="hotel_email" class="gm-input">
+                </div>
+                <div style="grid-column: span 2;">
+                    <label class="gm-field-label">Tagline Hero Utama <span class="gm-req">* (wajib diisi)</span></label>
+                    <input type="text" wire:model="site_tagline" class="gm-input" required>
+                </div>
+                <div class="gm-col-span-full">
+                    <label class="gm-field-label">Alamat Lengkap Hotel</label>
+                    <textarea wire:model="hotel_address" rows="2" class="gm-input"></textarea>
+                </div>
+                <div class="gm-col-span-full">
+                    <label class="gm-field-label">URL Embed Google Maps (Lokasi Purwodadi)</label>
+                    <input type="text" wire:model="maps_embed_url" class="gm-input">
+                </div>
+            </div>
+        </div>
+
+        {{-- Kartu 4: Media Sosial & Video Showcase YouTube --}}
+        <div class="gm-settings-card">
+            <div class="gm-settings-head">
+                <div>
+                    <h2 class="gm-settings-title">Media Sosial Footer &amp; Video Showcase YouTube</h2>
+                    <p class="gm-settings-sub">Tautan sosial media akan muncul di Footer publik, dan video YouTube tampil 1 kolom penuh di Beranda.</p>
+                </div>
+            </div>
+
+            <div class="gm-form-grid-3">
+                <div>
+                    <label class="gm-field-label">URL Instagram</label>
+                    <input type="url" wire:model="instagram_url" placeholder="https://instagram.com/..." class="gm-input">
+                </div>
+                <div>
+                    <label class="gm-field-label">URL Facebook</label>
+                    <input type="url" wire:model="facebook_url" placeholder="https://facebook.com/..." class="gm-input">
+                </div>
+                <div>
+                    <label class="gm-field-label">URL TikTok</label>
+                    <input type="url" wire:model="tiktok_url" placeholder="https://tiktok.com/@..." class="gm-input">
+                </div>
+                <div>
+                    <label class="gm-field-label">URL Channel YouTube</label>
+                    <input type="url" wire:model="youtube_url" placeholder="https://youtube.com/@..." class="gm-input">
+                </div>
+                <div style="grid-column: span 2;">
+                    <label class="gm-field-label">URL Video YouTube (Untuk Beranda 1 Kolom Penuh)</label>
+                    <input type="url" wire:model="youtube_video_url" placeholder="https://www.youtube.com/watch?v=..." class="gm-input">
+                </div>
+                <div>
+                    <label class="gm-field-label">Judul Section Video</label>
+                    <input type="text" wire:model="youtube_video_title" placeholder="Pesona Kemewahan Grand Master Hotel" class="gm-input">
+                </div>
+                <div style="grid-column: span 2;">
+                    <label class="gm-field-label">Subjudul / Deskripsi Singkat Video</label>
+                    <input type="text" wire:model="youtube_video_subtitle" placeholder="Cuplikan suasana hotel & fasilitas terbaik di Purwodadi." class="gm-input">
+                </div>
+            </div>
+        </div>
+
+        <div class="gm-save-row">
+            <button type="submit" wire:loading.attr="disabled" class="gm-save-btn">
+                <span wire:loading.remove wire:target="save">✓ Simpan Semua Pengaturan</span>
+                <span wire:loading wire:target="save">Menyimpan Pengaturan...</span>
+            </button>
+        </div>
+    </form>
+</x-filament-panels::page>

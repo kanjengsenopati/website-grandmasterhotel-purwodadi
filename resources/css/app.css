@@ -1,0 +1,259 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ==========================================================================
+   GRAND MASTER HOTEL PURWODADI — DYNAMIC THEME SYSTEM (3 PREMIUM THEMES)
+   Dikelola langsung melalui Filament Admin Panel (site_settings.active_theme)
+   ========================================================================== */
+
+:root,
+[data-hotel-theme="grandmaster-signature"] {
+    --h-bg: #FAF7EE;
+    --h-surface: #FFFFFF;
+    --h-surface-alt: #F2ECE0;
+    --h-text: #1F262C;
+    --h-muted: #4B5560;
+    --h-accent: #D95D24;
+    --h-accent-hover: #BD4B18;
+    --h-accent-fg: #FFFFFF;
+    --h-secondary: #1E823C;
+    --h-border: rgba(31, 38, 44, 0.11);
+    --h-nav-bg: rgba(250, 247, 238, 0.90);
+    --h-hero-overlay: linear-gradient(125deg, rgba(24, 30, 36, 0.84) 0%, rgba(36, 44, 52, 0.58) 52%, rgba(24, 30, 36, 0.72) 100%);
+}
+
+[data-hotel-theme="quiet-luxury"] {
+    --h-bg: #FAF8F5;
+    --h-surface: #FFFFFF;
+    --h-surface-alt: #F3EFE9;
+    --h-text: #1C1917;
+    --h-muted: #57534E;
+    --h-accent: #B48A4E;
+    --h-accent-hover: #9A733B;
+    --h-accent-fg: #FFFFFF;
+    --h-border: rgba(28, 25, 23, 0.10);
+    --h-nav-bg: rgba(250, 248, 245, 0.88);
+    --h-hero-overlay: linear-gradient(135deg, rgba(28, 25, 23, 0.82) 0%, rgba(41, 37, 36, 0.65) 55%, rgba(28, 25, 23, 0.78) 100%);
+}
+
+[data-hotel-theme="dark-royal"] {
+    --h-bg: #0B0E14;
+    --h-surface: #141923;
+    --h-surface-alt: #1C2331;
+    --h-text: #F8FAFC;
+    --h-muted: #94A3B8;
+    --h-accent: #D4AF37;
+    --h-accent-hover: #E5C354;
+    --h-accent-fg: #0B0E14;
+    --h-border: rgba(212, 175, 55, 0.22);
+    --h-nav-bg: rgba(11, 14, 20, 0.88);
+    --h-hero-overlay: linear-gradient(135deg, rgba(6, 8, 13, 0.88) 0%, rgba(17, 24, 39, 0.72) 55%, rgba(6, 8, 13, 0.88) 100%);
+}
+
+[data-hotel-theme="modern-tropical"] {
+    --h-bg: #F6FBF9;
+    --h-surface: #FFFFFF;
+    --h-surface-alt: #EAF4F0;
+    --h-text: #0F2922;
+    --h-muted: #3F6258;
+    --h-accent: #059669;
+    --h-accent-hover: #047857;
+    --h-accent-fg: #FFFFFF;
+    --h-border: rgba(6, 78, 59, 0.12);
+    --h-nav-bg: rgba(246, 251, 249, 0.90);
+    --h-hero-overlay: linear-gradient(135deg, rgba(6, 78, 59, 0.84) 0%, rgba(6, 95, 70, 0.66) 55%, rgba(4, 120, 87, 0.78) 100%);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--h-bg);
+    color: var(--h-text);
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.hotel-surface {
+    background-color: var(--h-surface);
+    border: 1px solid var(--h-border);
+}
+
+.hotel-surface-alt {
+    background-color: var(--h-surface-alt);
+}
+
+.hotel-muted {
+    color: var(--h-muted);
+}
+
+.hotel-accent-text {
+    color: var(--h-accent);
+}
+
+.hotel-accent-bg {
+    background-color: var(--h-accent);
+    color: var(--h-accent-fg);
+}
+
+.hotel-accent-bg:hover {
+    background-color: var(--h-accent-hover);
+}
+
+.signature-diagonal-bar {
+    height: 4px;
+    background: linear-gradient(115deg, #1F262C 0%, #1F262C 38%, #D95D24 38%, #D95D24 72%, #1E823C 72%, #1E823C 100%);
+}
+
+/* Smooth High-Class Thumbnail & Card Hover Animations */
+.hotel-card-hover {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease;
+}
+
+.hotel-card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -12px rgba(31, 38, 44, 0.16);
+}
+
+.hotel-thumb-wrap {
+    position: relative;
+    overflow: hidden;
+}
+
+.hotel-thumb-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.group:hover .hotel-thumb-wrap::after,
+.hotel-thumb-wrap:hover::after {
+    transform: translateX(120%);
+}
+
+.hotel-thumb-img {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+    will-change: transform;
+}
+
+.group:hover .hotel-thumb-img,
+.hotel-thumb-wrap:hover .hotel-thumb-img {
+    transform: scale(1.08);
+    filter: brightness(1.05) saturate(1.06);
+}
+
+/* Lively Hero Section — Smooth Cinematic Looping Animations */
+@keyframes heroKenBurns {
+    0% {
+        transform: scale(1) translate3d(0%, 0%, 0);
+    }
+    100% {
+        transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+    }
+}
+
+@keyframes heroAmbientGlow {
+    0% {
+        opacity: 0.14;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        opacity: 0.28;
+        transform: translate3d(3%, -3%, 0) scale(1.12);
+    }
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+.hero-ken-burns {
+    animation: heroKenBurns 18s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.hero-ambient-orb {
+    animation: heroAmbientGlow 12s ease-in-out infinite alternate;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.hero-float {
+    animation: heroFloat 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-ken-burns,
+    .hero-ambient-orb,
+    .hero-float {
+        animation: none !important;
+    }
+}
+
+/* Topbar Nav Active & Hover Soft Smooth Underline */
+.hotel-nav-link {
+    position: relative;
+    padding: 0.4rem 0.15rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 250ms ease;
+}
+
+.hotel-nav-link:hover,
+.hotel-nav-link.is-active {
+    color: var(--h-accent);
+}
+
+.hotel-nav-link.is-active {
+    font-weight: 600;
+}
+
+.hotel-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent 0%, var(--h-accent) 20%, var(--h-accent) 80%, transparent 100%);
+    opacity: 0;
+    transform: scaleX(0.35);
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+}
+
+.hotel-nav-link:hover::after {
+    opacity: 0.45;
+    transform: scaleX(0.75);
+}
+
+.hotel-nav-link.is-active::after {
+    opacity: 0.9;
+    transform: scaleX(1);
+}
+
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
