@@ -189,30 +189,66 @@ class AdminPanelProvider extends PanelProvider
                         display: none !important;
                     }
 
-                    /* Sembunyikan Kartu Header "Dasbor" di Halaman Dashboard */
-                    .fi-page-dashboard .fi-header,
-                    body:has(.fi-wi-stats-overview) .fi-header:has(.fi-header-heading) {
+                    /* Sembunyikan Heading "Dasbor" di Halaman Dashboard, tetap tampilkan User Menu di kanan atas */
+                    .fi-page-dashboard .fi-header-heading-ctn,
+                    body:has(.fi-wi-stats-overview) .fi-header > div:first-child {
                         display: none !important;
                     }
-
-                    /* Lively Elevated Page Header Card (.fi-header untuk halaman CRUD lainnya) */
-                    .fi-header {
-                        background: linear-gradient(135deg, #FFFFFF 0%, #FDFBF7 100%) !important;
-                        border: 1px solid rgba(31, 38, 44, 0.07) !important;
-                        border-left: 4px solid #D95D24 !important;
-                        border-radius: 1.25rem !important;
-                        padding: 0.9rem 1.25rem !important;
-                        box-shadow: 0 8px 26px -10px rgba(31, 38, 44, 0.08) !important;
-                        margin-bottom: 0.25rem !important;
+                    .fi-page-dashboard .fi-header,
+                    body:has(.fi-wi-stats-overview) .fi-header {
+                        display: flex !important;
+                        justify-content: flex-end !important;
                     }
-                    .dark .fi-header {
-                        background: #141A20 !important;
-                        border-color: rgba(255,255,255,0.08) !important;
+
+                    /* Header Bersih Sejajar User Menu di Semua Halaman (Tanpa Kotak Putih Terpisah) */
+                    .fi-header {
+                        background: transparent !important;
+                        border: none !important;
+                        box-shadow: none !important;
+                        padding: 0.15rem 0 0.65rem 0 !important;
+                        margin-bottom: 0 !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: space-between !important;
+                        gap: 1rem !important;
                     }
                     .fi-header-heading {
                         font-size: 1.35rem !important;
                         font-weight: 700 !important;
                         letter-spacing: -0.025em !important;
+                        color: #0F172A !important;
+                    }
+                    .fi-header-actions-ctn {
+                        display: flex !important;
+                        align-items: center !important;
+                        gap: 0.65rem !important;
+                    }
+
+                    /* Semua Tombol Utama (Buat, Simpan, dll.) Memakai Gradient Blue-Indigo */
+                    .fi-btn.fi-color-primary,
+                    .fi-btn.fi-btn-color-primary {
+                        background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%) !important;
+                        color: #FFFFFF !important;
+                        border: none !important;
+                        border-radius: 0.75rem !important;
+                        box-shadow: 0 6px 16px -4px rgba(59, 130, 246, 0.42) !important;
+                        transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease !important;
+                    }
+                    .fi-btn.fi-color-primary:hover,
+                    .fi-btn.fi-btn-color-primary:hover {
+                        opacity: 0.95 !important;
+                        transform: translateY(-1px) !important;
+                        box-shadow: 0 10px 22px -4px rgba(79, 70, 229, 0.48) !important;
+                    }
+
+                    /* Posisikan Tombol Create di Toolbar Tabel Tepat di Sebelah Kiri Cari */
+                    .fi-ta-header-toolbar {
+                        display: flex !important;
+                        align-items: center !important;
+                        gap: 0.65rem !important;
+                    }
+                    .fi-ta-header-toolbar > .fi-ta-actions {
+                        margin-left: auto !important;
                     }
 
                     /* Elevated Anti-Flat Cards, Tables & Widgets */
@@ -342,7 +378,7 @@ class AdminPanelProvider extends PanelProvider
                 )
             )
             ->renderHook(
-                PanelsRenderHook::CONTENT_START,
+                PanelsRenderHook::PAGE_HEADER_ACTIONS_AFTER,
                 fn (): HtmlString => new HtmlString(view('filament.components.top-right-user-menu')->render())
             )
             ->renderHook(

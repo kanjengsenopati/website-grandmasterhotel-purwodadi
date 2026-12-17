@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\VirtualTourScenes\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
@@ -48,6 +49,9 @@ class VirtualTourScenesTable
             ])
             ->recordActions([
                 EditAction::make(),
+            ])
+            ->headerActions([
+                CreateAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

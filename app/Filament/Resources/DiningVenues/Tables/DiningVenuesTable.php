@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\DiningVenues\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -39,6 +40,9 @@ class DiningVenuesTable
             ])
             ->recordActions([
                 EditAction::make(),
+            ])
+            ->headerActions([
+                CreateAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

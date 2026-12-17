@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\MiceVenues\Pages;
 
 use App\Filament\Resources\MiceVenues\MiceVenueResource;
-use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
 
 class ListMiceVenues extends ListRecords
@@ -13,7 +12,6 @@ class ListMiceVenues extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
-        ];
+            ];
     }
 }

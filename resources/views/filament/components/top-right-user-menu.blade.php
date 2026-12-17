@@ -15,7 +15,7 @@
     $logoutUrl = filament()->getLogoutUrl();
 @endphp
 
-<div style="display:flex;justify-content:flex-end;align-items:center;margin-bottom:0.65rem;position:relative;z-index:30;">
+<div style="display:flex;justify-content:flex-end;align-items:center;position:relative;z-index:30;">
     <div x-data="{ open: false }" @click.outside="open = false" style="position:relative;">
         <button
             type="button"
