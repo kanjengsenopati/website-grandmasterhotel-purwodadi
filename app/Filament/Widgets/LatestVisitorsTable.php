@@ -13,13 +13,16 @@ class LatestVisitorsTable extends TableWidget
 
     protected int | string | array $columnSpan = 'full';
 
-    protected static ?string $heading = 'Log Kunjungan Pengunjung Web';
+    protected static ?string $heading = 'Log Kunjungan Pengunjung Web (Real-Time)';
 
     public function table(Table $table): Table
     {
         return $table
             ->query(WebVisit::query()->latest('visited_at'))
+            ->poll('30s')
             ->defaultPaginationPageOption(10)
+            ->emptyStateHeading('Belum ada kunjungan web tercatat')
+            ->emptyStateDescription('Data akan muncul otomatis secara real-time saat pengunjung membuka website publik.')
             ->columns([
                 TextColumn::make('no')
                     ->label('No Urut')
@@ -27,7 +30,7 @@ class LatestVisitorsTable extends TableWidget
                 TextColumn::make('visited_at')
                     ->label('Jam Kunjungan')
                     ->dateTime('d M Y, H:i:s')
-                    ->timezone(config('app.timezone', 'Asia/Jakarta'))
+                    ->timezone('Asia/Jakarta')
                     ->sortable(),
                 TextColumn::make('location')
                     ->label('Lokasi')

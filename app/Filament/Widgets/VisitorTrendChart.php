@@ -5,7 +5,6 @@ namespace App\Filament\Widgets;
 use App\Models\WebVisit;
 use Carbon\Carbon;
 use Filament\Widgets\ChartWidget;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 class VisitorTrendChart extends ChartWidget
@@ -16,11 +15,28 @@ class VisitorTrendChart extends ChartWidget
 
     protected ?string $heading = 'Trend Pengunjung Website';
 
-    protected ?string $description = 'Statistik kunjungan halaman publik Grand Master Hotel Purwodadi';
-
     protected ?string $maxHeight = '260px';
 
+    protected ?string $pollingInterval = '30s';
+
     public ?string $filter = '7d';
+
+    public function getDescription(): ?string
+    {
+        $days = $this->resolveDays();
+        $tz = 'Asia/Jakarta';
+        $startUtc = Carbon::now($tz)->subDays($days - 1)->startOfDay()->utc();
+
+        if (! Schema::hasTable('web_visits')) {
+            return 'Data kunjungan real-time halaman publik';
+        }
+
+        $totalVisits = WebVisit::query()->where('visited_at', '>=', $startUtc)->count();
+        $uniqueIps = WebVisit::query()->where('visited_at', '>=', $startUtc)->distinct('ip_address')->count('ip_address');
+        $rangeLabel = $this->getFilters()[$this->filter ?? '7d'] ?? '1 Minggu';
+
+        return "Total {$totalVisits} kunjungan real ({$uniqueIps} IP unik) • {$rangeLabel} terakhir";
+    }
 
     protected function getFilters(): ?array
     {
@@ -33,28 +49,31 @@ class VisitorTrendChart extends ChartWidget
 
     protected function getData(): array
     {
-        $days = match ($this->filter) {
-            '30d' => 30,
-            '90d' => 90,
-            default => 7,
-        };
+        $days = $this->resolveDays();
+        $tz = 'Asia/Jakarta';
+        $todayLocal = Carbon::now($tz)->startOfDay();
+        $startUtc = $todayLocal->copy()->subDays($days - 1)->utc();
 
-        $startDate = now()->subDays($days - 1)->startOfDay();
-
-        $countsByDate = collect();
+        $countsByDate = [];
         if (Schema::hasTable('web_visits')) {
-            $countsByDate = WebVisit::query()
-                ->select(DB::raw('DATE(visited_at) as visit_date'), DB::raw('COUNT(*) as total'))
-                ->where('visited_at', '>=', $startDate)
-                ->groupBy('visit_date')
-                ->pluck('total', 'visit_date');
+            $visits = WebVisit::query()
+                ->where('visited_at', '>=', $startUtc)
+                ->get(['visited_at']);
+
+            foreach ($visits as $visit) {
+                if (! $visit->visited_at) {
+                    continue;
+                }
+                $dayKey = $visit->visited_at->copy()->timezone($tz)->format('Y-m-d');
+                $countsByDate[$dayKey] = ($countsByDate[$dayKey] ?? 0) + 1;
+            }
         }
 
         $labels = [];
         $values = [];
 
         for ($i = $days - 1; $i >= 0; $i--) {
-            $date = Carbon::today()->subDays($i);
+            $date = $todayLocal->copy()->subDays($i);
             $key = $date->format('Y-m-d');
             $labels[] = $days <= 7 ? $date->translatedFormat('D, d M') : $date->translatedFormat('d M');
             $values[] = (int) ($countsByDate[$key] ?? 0);
@@ -63,14 +82,14 @@ class VisitorTrendChart extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Jumlah Pengunjung',
+                    'label' => 'Kunjungan Real',
                     'data' => $values,
-                    'borderColor' => '#D95D24',
-                    'backgroundColor' => 'rgba(217, 93, 36, 0.14)',
+                    'borderColor' => '#3B82F6',
+                    'backgroundColor' => 'rgba(59, 130, 246, 0.14)',
                     'fill' => true,
                     'tension' => 0.35,
                     'pointRadius' => $days <= 14 ? 4 : 2,
-                    'pointBackgroundColor' => '#D95D24',
+                    'pointBackgroundColor' => '#1E3A8A',
                 ],
             ],
             'labels' => $labels,
@@ -96,5 +115,14 @@ class VisitorTrendChart extends ChartWidget
                 ],
             ],
         ];
+    }
+
+    private function resolveDays(): int
+    {
+        return match ($this->filter) {
+            '30d' => 30,
+            '90d' => 90,
+            default => 7,
+        };
     }
 }

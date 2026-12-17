@@ -13,7 +13,6 @@ use App\Models\SiteSetting;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\VirtualTourScene;
-use App\Models\WebVisit;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -488,45 +487,6 @@ class HotelSeeder extends Seeder
 
         foreach ($testimonials as $t) {
             Testimonial::query()->updateOrCreate(['guest_name' => $t['guest_name']], $t);
-        }
-
-        // Data Awal Pengunjung Website (90 Hari Terakhir) jika masih kosong
-        if (WebVisit::query()->count() === 0) {
-            $locations = [
-                'Purwodadi, Jawa Tengah',
-                'Semarang, Jawa Tengah',
-                'Solo, Jawa Tengah',
-                'Yogyakarta, DIY',
-                'Jakarta, DKI Jakarta',
-                'Surabaya, Jawa Timur',
-                'Kudus, Jawa Tengah',
-            ];
-            $browsers = ['Google Chrome', 'Safari', 'Microsoft Edge', 'Mozilla Firefox'];
-            $devices = ['Mobile • Android', 'Mobile • iOS', 'Desktop • Windows', 'Desktop • macOS'];
-            $paths = ['/', '/kamar/deluxe-king-room', '/kamar/grand-deluxe-pool-view', '/tour-360'];
-
-            $rows = [];
-            for ($day = 89; $day >= 0; $day--) {
-                $visitsCount = $day < 7 ? random_int(14, 28) : random_int(6, 20);
-                for ($v = 0; $v < $visitsCount; $v++) {
-                    $visitedAt = now()->subDays($day)->setHour(random_int(7, 23))->setMinute(random_int(0, 59))->setSecond(random_int(0, 59));
-                    $rows[] = [
-                        'ip_address' => random_int(103, 182) . '.' . random_int(10, 250) . '.' . random_int(1, 254) . '.' . random_int(2, 250),
-                        'location' => $locations[array_rand($locations)],
-                        'browser' => $browsers[array_rand($browsers)],
-                        'device' => $devices[array_rand($devices)],
-                        'path' => $paths[array_rand($paths)],
-                        'user_agent' => 'Seeded-Analytics/1.0',
-                        'visited_at' => $visitedAt,
-                        'created_at' => $visitedAt,
-                        'updated_at' => $visitedAt,
-                    ];
-                }
-            }
-
-            foreach (array_chunk($rows, 200) as $chunk) {
-                WebVisit::query()->insert($chunk);
-            }
         }
     }
 }
