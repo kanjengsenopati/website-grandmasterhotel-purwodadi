@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Models\Room;
 use App\Models\SiteSetting;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -25,6 +27,13 @@ class AppServiceProvider extends ServiceProvider
                 // Abaikan jika database belum dibuat saat build awal
             }
         }
+
+        Event::listen(Login::class, function (Login $event): void {
+            $user = $event->user;
+            if ($user instanceof \App\Models\User) {
+                $user->forceFill(['last_login_at' => now()])->saveQuietly();
+            }
+        });
 
         View::composer(['hotel.*', 'layouts.*'], function ($view) {
             $settings = [];

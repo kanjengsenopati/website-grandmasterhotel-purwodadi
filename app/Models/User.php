@@ -24,6 +24,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
         'phone',
         'avatar',
         'is_active',
+        'last_login_at',
         'password',
     ];
 
@@ -38,6 +39,7 @@ class User extends Authenticatable implements FilamentUser, HasAvatar
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
     }
 
