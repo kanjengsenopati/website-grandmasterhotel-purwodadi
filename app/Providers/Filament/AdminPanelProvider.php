@@ -78,28 +78,28 @@ class AdminPanelProvider extends PanelProvider
                         padding-top: 1.25rem !important;
                     }
 
-                    /* Deep Charcoal Luxury Sidebar (Compact & No Scrollbar) */
+                    /* Smooth Vibrant Gradient Sidebar (Selaras dengan Kartu Stat) */
                     .fi-sidebar {
-                        background: linear-gradient(180deg, #1A2127 0%, #13181D 100%) !important;
-                        border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
-                        box-shadow: 8px 0 30px -12px rgba(15, 20, 25, 0.35) !important;
+                        background: linear-gradient(165deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%) !important;
+                        border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
+                        box-shadow: 8px 0 32px -10px rgba(37, 99, 235, 0.35) !important;
                     }
                     .fi-sidebar-header-ctn {
                         padding-top: 3px !important;
                     }
                     .fi-sidebar-header {
                         background: transparent !important;
-                        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
                         box-shadow: none !important;
                         padding: 0.75rem 0.75rem !important;
                     }
                     .fi-sidebar-header button,
                     .fi-sidebar-open-collapse-sidebar-btn,
                     .fi-sidebar-close-collapse-sidebar-btn {
-                        color: #CBD5E1 !important;
+                        color: rgba(255, 255, 255, 0.9) !important;
                     }
                     .fi-sidebar-header button:hover {
-                        background-color: rgba(255, 255, 255, 0.1) !important;
+                        background-color: rgba(255, 255, 255, 0.16) !important;
                         color: #FFFFFF !important;
                     }
                     .fi-sidebar-nav {
@@ -118,14 +118,14 @@ class AdminPanelProvider extends PanelProvider
                         padding: 0.22rem 0.5rem !important;
                     }
                     .fi-sidebar-group-label {
-                        color: #94A3B8 !important;
+                        color: rgba(255, 255, 255, 0.74) !important;
                         font-size: 0.65rem !important;
                         font-weight: 700 !important;
                         letter-spacing: 0.04em !important;
                         text-transform: uppercase !important;
                     }
                     .fi-sidebar-group-collapse-btn {
-                        color: #94A3B8 !important;
+                        color: rgba(255, 255, 255, 0.78) !important;
                     }
                     .fi-sidebar-group-items {
                         gap: 0.1rem !important;
@@ -139,29 +139,30 @@ class AdminPanelProvider extends PanelProvider
                         transition: background-color 180ms ease, transform 180ms ease !important;
                     }
                     .fi-sidebar-item-btn:hover {
-                        background-color: rgba(255, 255, 255, 0.08) !important;
+                        background-color: rgba(255, 255, 255, 0.14) !important;
                     }
                     .fi-sidebar-item-label {
-                        color: #E2E8F0 !important;
+                        color: rgba(255, 255, 255, 0.92) !important;
                         font-size: 0.79rem !important;
                         font-weight: 500 !important;
                     }
                     .fi-sidebar-item-icon {
-                        color: #94A3B8 !important;
+                        color: rgba(255, 255, 255, 0.84) !important;
                         width: 1.05rem !important;
                         height: 1.05rem !important;
                     }
 
-                    /* Active Nav Fix (.fi-sidebar-item.fi-active > .fi-sidebar-item-btn) */
+                    /* Active Nav (Frosted Glass Pill) */
                     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
                     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn:hover {
-                        background: linear-gradient(90deg, #D95D24 0%, #E6743D 100%) !important;
-                        box-shadow: 0 6px 18px -4px rgba(217, 93, 36, 0.55) !important;
+                        background: rgba(255, 255, 255, 0.22) !important;
+                        border: 1px solid rgba(255, 255, 255, 0.32) !important;
+                        box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.28) !important;
                     }
                     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
                     .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
                         color: #FFFFFF !important;
-                        font-weight: 600 !important;
+                        font-weight: 700 !important;
                     }
 
                     /* Sidebar Footer (User Menu & Quick Website Link) */
@@ -365,11 +366,11 @@ class AdminPanelProvider extends PanelProvider
 
                     return new HtmlString(
                         '<div x-show="$store.sidebar.isOpen" style="padding:0 10px 12px 10px;display:flex;flex-direction:column;gap:6px;">'
-                        . '<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,0.05);color:#94A3B8;font-size:11px;">'
+                        . '<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,0.14);color:rgba(255,255,255,0.88);font-size:11px;">'
                         . '<span>Tema Publik:</span>'
-                        . '<strong style="color:#4ADE80;">' . e($label) . '</strong>'
+                        . '<strong style="color:#A7F3D0;">' . e($label) . '</strong>'
                         . '</div>'
-                        . '<a href="' . e($homeUrl) . '" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;background:#D95D24;color:#FFFFFF;text-decoration:none;box-shadow:0 4px 12px rgba(217,93,36,0.35);">'
+                        . '<a href="' . e($homeUrl) . '" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.32);color:#FFFFFF;text-decoration:none;box-shadow:0 4px 12px rgba(15,23,42,0.2);">'
                         . '🌐 Lihat Website Publik ↗'
                         . '</a>'
                         . '</div>'
