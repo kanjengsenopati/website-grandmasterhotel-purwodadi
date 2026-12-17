@@ -5,6 +5,8 @@ namespace App\Providers\Filament;
 use App\Filament\Pages\Auth\CustomLogin;
 use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Widgets\HotelStatsOverview;
+use App\Filament\Widgets\LatestVisitorsTable;
+use App\Filament\Widgets\VisitorTrendChart;
 use App\Models\SiteSetting;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -15,7 +17,6 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
-use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -182,13 +183,24 @@ class AdminPanelProvider extends PanelProvider
                         background-color: rgba(255, 255, 255, 0.08) !important;
                     }
 
-                    /* Lively Elevated Page Header Card (.fi-header) */
+                    /* Sembunyikan User Menu di Sidebar Footer (dipindah ke pojok kanan atas) */
+                    .fi-sidebar-footer .fi-user-menu {
+                        display: none !important;
+                    }
+
+                    /* Sembunyikan Kartu Header "Dasbor" di Halaman Dashboard */
+                    .fi-page-dashboard .fi-header,
+                    body:has(.fi-wi-stats-overview) .fi-header:has(.fi-header-heading) {
+                        display: none !important;
+                    }
+
+                    /* Lively Elevated Page Header Card (.fi-header untuk halaman CRUD lainnya) */
                     .fi-header {
                         background: linear-gradient(135deg, #FFFFFF 0%, #FDFBF7 100%) !important;
                         border: 1px solid rgba(31, 38, 44, 0.07) !important;
                         border-left: 4px solid #D95D24 !important;
                         border-radius: 1.25rem !important;
-                        padding: 1rem 1.35rem !important;
+                        padding: 0.9rem 1.25rem !important;
                         box-shadow: 0 8px 26px -10px rgba(31, 38, 44, 0.08) !important;
                         margin-bottom: 0.25rem !important;
                     }
@@ -197,24 +209,80 @@ class AdminPanelProvider extends PanelProvider
                         border-color: rgba(255,255,255,0.08) !important;
                     }
                     .fi-header-heading {
-                        font-size: 1.45rem !important;
+                        font-size: 1.35rem !important;
                         font-weight: 700 !important;
                         letter-spacing: -0.025em !important;
                     }
 
                     /* Elevated Anti-Flat Cards, Tables & Widgets */
                     .fi-section,
-                    .fi-ta-ctn,
-                    .fi-wi-stats-overview-stat,
-                    .fi-wi-account .fi-section {
+                    .fi-ta-ctn {
                         border-radius: 1.25rem !important;
                         box-shadow: 0 10px 30px -10px rgba(31, 38, 44, 0.08) !important;
                         border: 1px solid rgba(31, 38, 44, 0.06) !important;
-                        transition: transform 240ms ease, box-shadow 240ms ease !important;
+                    }
+
+                    /* 4 Kartu Stat Compact dengan Latar Smooth Vibrant Gradient & Teks Putih */
+                    .fi-wi-stats-overview-stat {
+                        position: relative !important;
+                        overflow: hidden !important;
+                        border-radius: 1.15rem !important;
+                        padding: 1rem 1.15rem !important;
+                        border: none !important;
+                        box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.22) !important;
+                        transition: transform 220ms ease, box-shadow 220ms ease !important;
+                    }
+                    .fi-wi-stats-overview-stat::after {
+                        content: "";
+                        position: absolute;
+                        right: -18px;
+                        top: -18px;
+                        width: 78px;
+                        height: 78px;
+                        border-radius: 9999px;
+                        background: rgba(255, 255, 255, 0.16);
+                        pointer-events: none;
+                    }
+                    .fi-wi-stats-overview-stat:nth-child(1) {
+                        background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%) !important;
+                    }
+                    .fi-wi-stats-overview-stat:nth-child(2) {
+                        background: linear-gradient(135deg, #38BDF8 0%, #60A5FA 100%) !important;
+                    }
+                    .fi-wi-stats-overview-stat:nth-child(3) {
+                        background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%) !important;
+                    }
+                    .fi-wi-stats-overview-stat:nth-child(4) {
+                        background: linear-gradient(135deg, #10B981 0%, #5EEAD4 100%) !important;
                     }
                     .fi-wi-stats-overview-stat:hover {
                         transform: translateY(-3px) !important;
-                        box-shadow: 0 18px 36px -12px rgba(31, 38, 44, 0.14) !important;
+                        box-shadow: 0 18px 34px -10px rgba(15, 23, 42, 0.28) !important;
+                    }
+                    .fi-wi-stats-overview-stat-label-ctn,
+                    .fi-wi-stats-overview-stat-label,
+                    .fi-wi-stats-overview-stat-value,
+                    .fi-wi-stats-overview-stat-description,
+                    .fi-wi-stats-overview-stat-description svg {
+                        color: #FFFFFF !important;
+                        position: relative;
+                        z-index: 1;
+                    }
+                    .fi-wi-stats-overview-stat-label {
+                        font-size: 0.78rem !important;
+                        font-weight: 600 !important;
+                        opacity: 0.92 !important;
+                    }
+                    .fi-wi-stats-overview-stat-value {
+                        font-size: 1.55rem !important;
+                        font-weight: 800 !important;
+                        letter-spacing: -0.025em !important;
+                        font-variant-numeric: tabular-nums !important;
+                        margin-top: 0.15rem !important;
+                    }
+                    .fi-wi-stats-overview-stat-description {
+                        font-size: 0.72rem !important;
+                        opacity: 0.88 !important;
                     }
 
                     /* Penanda Jelas (wajib diisi) pada Bintang Merah (*) */
@@ -273,6 +341,10 @@ class AdminPanelProvider extends PanelProvider
                 )
             )
             ->renderHook(
+                PanelsRenderHook::CONTENT_START,
+                fn (): HtmlString => new HtmlString(view('filament.components.top-right-user-menu')->render())
+            )
+            ->renderHook(
                 PanelsRenderHook::SIDEBAR_FOOTER,
                 function (): HtmlString {
                     $theme = 'grandmaster-signature';
@@ -312,7 +384,8 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 HotelStatsOverview::class,
-                AccountWidget::class,
+                VisitorTrendChart::class,
+                LatestVisitorsTable::class,
             ])
             ->middleware([
                 EncryptCookies::class,
