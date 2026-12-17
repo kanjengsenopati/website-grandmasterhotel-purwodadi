@@ -39,10 +39,8 @@ class GalleriesTable
             ->recordActions([
                 EditAction::make(),
             ])
-            ->headerActions([
-                CreateAction::make(),
-            ])
             ->toolbarActions([
+                CreateAction::make(),
                 BulkActionGroup::make([
                     DeleteBulkAction::make(),
                 ]),

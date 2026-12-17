@@ -78,11 +78,11 @@ class AdminPanelProvider extends PanelProvider
                         padding-top: 1.25rem !important;
                     }
 
-                    /* Smooth Vibrant Gradient Sidebar (Selaras dengan Kartu Stat) */
+                    /* Modern Premium Blue Solid Sidebar (#1E3A8A, Tanpa Gradasi) */
                     .fi-sidebar {
-                        background: linear-gradient(165deg, #2563EB 0%, #4F46E5 55%, #7C3AED 100%) !important;
-                        border-right: 1px solid rgba(255, 255, 255, 0.14) !important;
-                        box-shadow: 8px 0 32px -10px rgba(37, 99, 235, 0.35) !important;
+                        background: #1E3A8A !important;
+                        border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+                        box-shadow: 8px 0 30px -12px rgba(15, 23, 42, 0.32) !important;
                     }
                     .fi-sidebar-header-ctn {
                         padding-top: 3px !important;
@@ -249,6 +249,9 @@ class AdminPanelProvider extends PanelProvider
                     }
                     .fi-ta-header-toolbar > .fi-ta-actions {
                         margin-left: auto !important;
+                    }
+                    .fi-ta-header-toolbar > .fi-ta-actions + .fi-ta-search-field {
+                        margin-inline-start: 0 !important;
                     }
 
                     /* Elevated Anti-Flat Cards, Tables & Widgets */
