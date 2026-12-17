@@ -75,7 +75,10 @@ class AdminPanelProvider extends PanelProvider
                         background-color: #0F1419 !important;
                     }
                     .fi-main {
-                        padding-top: 1.25rem !important;
+                        padding-top: 0.35rem !important;
+                    }
+                    .fi-page {
+                        padding-top: 0 !important;
                     }
 
                     /* Modern Premium Blue Solid Sidebar (#1E3A8A, Tanpa Gradasi) */
@@ -205,7 +208,7 @@ class AdminPanelProvider extends PanelProvider
                         background: transparent !important;
                         border: none !important;
                         box-shadow: none !important;
-                        padding: 0.15rem 0 0.65rem 0 !important;
+                        padding: 0 0 0.5rem 0 !important;
                         margin-bottom: 0 !important;
                         display: flex !important;
                         align-items: center !important;
@@ -241,17 +244,23 @@ class AdminPanelProvider extends PanelProvider
                         box-shadow: 0 10px 22px -4px rgba(79, 70, 229, 0.48) !important;
                     }
 
-                    /* Posisikan Tombol Create di Toolbar Tabel Tepat di Sebelah Kiri Cari */
+                    /* Sembunyikan Ikon Kolom [|||] & Susun Toolbar Kanan: [Cari] [Buat ...] */
+                    .fi-ta-col-manager {
+                        display: none !important;
+                    }
                     .fi-ta-header-toolbar {
                         display: flex !important;
                         align-items: center !important;
+                        justify-content: flex-end !important;
                         gap: 0.65rem !important;
                     }
-                    .fi-ta-header-toolbar > .fi-ta-actions {
-                        margin-left: auto !important;
+                    .fi-ta-header-toolbar > .fi-ta-search-field {
+                        order: 1 !important;
+                        margin-inline-start: auto !important;
                     }
-                    .fi-ta-header-toolbar > .fi-ta-actions + .fi-ta-search-field {
-                        margin-inline-start: 0 !important;
+                    .fi-ta-header-toolbar > .fi-ta-actions {
+                        order: 2 !important;
+                        margin-left: 0 !important;
                     }
 
                     /* Elevated Anti-Flat Cards, Tables & Widgets */
