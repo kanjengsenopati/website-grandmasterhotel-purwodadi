@@ -123,7 +123,7 @@
             <div class="lg:col-span-5 hotel-surface rounded-none p-6 sm:p-8 space-y-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <div>
                     <div class="text-xs font-bold uppercase hotel-accent-text">{{ $room->category }}</div>
-                    <h1 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">{{ $room->name }}</h1>
+                    <h1 class="font-editorial text-2xl sm:text-3xl font-normal mt-1">{{ $room->name }}</h1>
                 </div>
 
                 <div class="flex items-baseline justify-between py-4 border-y" style="border-color: var(--h-border);">

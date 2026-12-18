@@ -69,7 +69,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
                 <div class="text-xs font-bold uppercase hotel-accent-text">Google Street View Experience • Wide Angle 360°</div>
-                <h1 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Virtual Tour & Street View Hotel</h1>
+                <h1 class="font-editorial text-2xl sm:text-3xl font-normal mt-1">Virtual Tour & Street View Hotel</h1>
                 <p class="text-sm hotel-muted mt-1">Jelajahi kompleks Grand Master Hotel Purwodadi dari Gerbang Masuk hingga Lobby, Restoran, Ballroom, dan Waterpark dengan panah lantai interaktif.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -169,7 +169,7 @@
                 <div class="p-5 flex flex-wrap items-center justify-between gap-4 border-t" style="border-color: var(--h-border);">
                     <div>
                         <div id="scene-category" class="text-xs font-bold uppercase hotel-accent-text">{{ $activeScene->category }}</div>
-                        <h2 id="scene-title" class="font-editorial text-2xl font-bold">{{ $activeScene->title }}</h2>
+                        <h2 id="scene-title" class="font-editorial text-xl font-normal">{{ $activeScene->title }}</h2>
                         <p id="scene-desc" class="text-xs hotel-muted mt-0.5">{{ strip_tags((string) $activeScene->description) }}</p>
                     </div>
                     <span class="text-xs hotel-muted">Klik Panah Lantai atau Pin Denah untuk berjalan antar area</span>

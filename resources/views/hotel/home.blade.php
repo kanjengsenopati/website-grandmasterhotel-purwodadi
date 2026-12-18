@@ -22,7 +22,7 @@
                     <span>★★★★★</span>
                     <span>Destinasi Hotel, MICE & Rekreasi Premium di Purwodadi</span>
                 </div>
-                <h1 class="font-editorial text-4xl sm:text-6xl font-bold leading-[1.08] tracking-tight">
+                <h1 class="font-editorial text-3xl sm:text-5xl font-normal leading-[1.12] tracking-tight">
                     {{ $siteSettings['site_tagline'] }}
                 </h1>
                 {{-- Smooth Rotating Highlight Phrase --}}
@@ -125,7 +125,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
                 <div class="text-xs font-bold uppercase hotel-accent-text">Akomodasi Mewah</div>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Kamar & Suite Pilihan</h2>
+                <h2 class="font-editorial text-2xl sm:text-[28px] font-normal mt-1">Kamar & Suite Pilihan</h2>
             </div>
             <p class="text-sm hotel-muted max-w-md">Setiap kamar dirancang dengan standar kenyamanan tinggi, lengkap dengan sarapan pagi dan akses fasilitas resor.</p>
         </div>
@@ -142,7 +142,7 @@
                     <div class="p-5 flex-1 flex flex-col justify-between gap-4">
                         <div class="space-y-2">
                             <div class="text-xs font-bold uppercase hotel-accent-text">{{ $room->category }}</div>
-                            <h3 class="font-editorial text-2xl font-bold leading-snug">
+                            <h3 class="font-editorial text-lg font-normal leading-snug">
                                 <a href="{{ route('hotel.room.detail', $room->slug) }}" class="hover:opacity-75">{{ $room->name }}</a>
                             </h3>
                             <p class="text-xs hotel-muted leading-relaxed line-clamp-3">{{ $room->short_description }}</p>
@@ -182,7 +182,7 @@
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
                         <div class="text-xs font-bold uppercase hotel-accent-text">Video Showcase Hotel</div>
-                        <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">
+                        <h2 class="font-editorial text-2xl sm:text-[28px] font-normal mt-1">
                             {{ $siteSettings['youtube_video_title'] ?? 'Pesona Kemewahan Grand Master Hotel Purwodadi' }}
                         </h2>
                     </div>
@@ -214,7 +214,7 @@
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-none text-xs font-bold hotel-surface-alt hotel-accent-text">
                     🌐 Pengalaman Imersif 360° & WebXR
                 </div>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">
+                <h2 class="font-editorial text-2xl sm:text-[28px] font-normal leading-tight">
                     Jelajahi Setiap Sudut Hotel Melalui Tour 360° & Virtual Reality
                 </h2>
                 <p class="text-sm hotel-muted leading-relaxed">
@@ -238,7 +238,7 @@
                     <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80" alt="Tour 360 Virtual Reality" class="hotel-thumb-img w-full h-full object-cover" loading="lazy">
                     <div class="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition duration-500 flex flex-col items-center justify-center text-white p-4 text-center">
                         <div class="w-14 h-14 rounded-none bg-white/20 group-hover:scale-110 transition duration-500 backdrop-blur-md flex items-center justify-center text-2xl mb-2">🥽</div>
-                        <div class="font-editorial text-2xl font-bold">360° Interactive View</div>
+                        <div class="font-editorial text-lg font-normal">360° Interactive View</div>
                         <div class="text-xs text-white/80 mt-1">Mendukung Gyroscope & Mode VR Headset</div>
                     </div>
                 </a>
@@ -253,7 +253,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div>
                 <div class="text-xs font-bold uppercase hotel-accent-text">MICE & Pernikahan</div>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Ballroom, Meeting & Wedding</h2>
+                <h2 class="font-editorial text-2xl sm:text-[28px] font-normal mt-1">Ballroom, Meeting & Wedding</h2>
             </div>
             <p class="text-sm hotel-muted max-w-md">Ruang serbaguna megah untuk resepsi pernikahan impian, seminar pemerintahan, dan rapat korporat skala besar.</p>
         </div>
@@ -270,7 +270,7 @@
                                 <span class="font-bold uppercase hotel-accent-text">{{ strtoupper($venue->type) }}</span>
                                 <span class="hotel-muted">Theater: {{ $venue->capacity_theater }} Pax</span>
                             </div>
-                            <h3 class="font-editorial text-2xl font-bold">{{ $venue->name }}</h3>
+                            <h3 class="font-editorial text-lg font-normal">{{ $venue->name }}</h3>
                             <p class="text-xs hotel-muted leading-relaxed">{{ strip_tags((string) $venue->description) }}</p>
                             @if(!empty($venue->features))
                                 <div class="flex flex-wrap gap-1.5 pt-1">
@@ -305,7 +305,7 @@
     <section id="dining" class="max-w-7xl mx-auto px-5 pt-20">
         <div class="mb-10">
             <div class="text-xs font-bold uppercase hotel-accent-text">Kuliner Istimewa</div>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Dining, Restoran & Lounge</h2>
+            <h2 class="font-editorial text-2xl sm:text-[28px] font-normal mt-1">Dining, Restoran & Lounge</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -317,7 +317,7 @@
                     <div class="sm:col-span-3 p-6 flex flex-col justify-between gap-4">
                         <div class="space-y-2">
                             <div class="text-xs font-bold hotel-accent-text">{{ $dining->opening_hours }}</div>
-                            <h3 class="font-editorial text-2xl font-bold">{{ $dining->name }}</h3>
+                            <h3 class="font-editorial text-lg font-normal">{{ $dining->name }}</h3>
                             <p class="text-xs hotel-muted leading-relaxed">{{ strip_tags((string) $dining->description) }}</p>
                             @if(!empty($dining->signature_menus))
                                 <div class="pt-2">
@@ -351,7 +351,7 @@
     <section id="fasilitas" class="max-w-7xl mx-auto px-5 pt-20">
         <div class="mb-10">
             <div class="text-xs font-bold uppercase hotel-accent-text">Rekreasi & Kebugaran</div>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Fasilitas Hotel Lengkap</h2>
+            <h2 class="font-editorial text-2xl sm:text-[28px] font-normal mt-1">Fasilitas Hotel Lengkap</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -362,7 +362,7 @@
                     </div>
                     <div class="p-5 space-y-2">
                         <div class="text-xs font-bold hotel-accent-text">{{ $facility->opening_hours }}</div>
-                        <h3 class="font-editorial text-xl font-bold">{{ $facility->name }}</h3>
+                        <h3 class="font-editorial text-lg font-normal">{{ $facility->name }}</h3>
                         <p class="text-xs hotel-muted leading-relaxed">{{ strip_tags((string) $facility->description) }}</p>
                     </div>
                 </div>
@@ -376,7 +376,7 @@
         <section id="promo" class="max-w-7xl mx-auto px-5 pt-20">
             <div class="mb-10">
                 <div class="text-xs font-bold uppercase hotel-accent-text">Penawaran Terbatas</div>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Promo & Paket Spesial</h2>
+                <h2 class="font-editorial text-2xl sm:text-[28px] font-normal mt-1">Promo & Paket Spesial</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -388,7 +388,7 @@
                         <div class="p-6 flex-1 flex flex-col justify-between gap-4">
                             <div class="space-y-2">
                                 <span class="inline-block px-3 py-1 rounded-none text-xs font-bold hotel-accent-bg">{{ $promo->badge }}</span>
-                                <h3 class="font-editorial text-2xl font-bold">{{ $promo->title }}</h3>
+                                <h3 class="font-editorial text-lg font-normal">{{ $promo->title }}</h3>
                                 <p class="text-xs hotel-muted leading-relaxed">{{ strip_tags((string) $promo->description) }}</p>
                                 @if($promo->price_label)
                                     <div class="text-sm font-bold hotel-accent-text">{{ $promo->price_label }}</div>
@@ -414,7 +414,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
                 <div class="text-xs font-bold uppercase hotel-accent-text">Dokumentasi Visual</div>
-                <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Galeri Grand Master</h2>
+                <h2 class="font-editorial text-2xl sm:text-[28px] font-normal mt-1">Galeri Grand Master</h2>
             </div>
             <div class="flex flex-wrap gap-2">
                 @foreach(['Semua', 'Hotel', 'Kamar', 'Ballroom', 'Dining', 'Fasilitas'] as $cat)
@@ -452,7 +452,7 @@
     <section class="max-w-7xl mx-auto px-5 pt-20">
         <div class="mb-10">
             <div class="text-xs font-bold uppercase hotel-accent-text">Ulasan Terverifikasi</div>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">Kata Tamu Kami</h2>
+            <h2 class="font-editorial text-2xl sm:text-[28px] font-normal mt-1">Kata Tamu Kami</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -477,7 +477,7 @@
             <div class="lg:col-span-5 p-8 flex flex-col justify-between gap-6">
                 <div class="space-y-3">
                     <div class="text-xs font-bold uppercase hotel-accent-text">Lokasi Strategis</div>
-                    <h2 class="font-editorial text-3xl font-bold">Temukan Kami di Purwodadi</h2>
+                    <h2 class="font-editorial text-2xl font-normal">Temukan Kami di Purwodadi</h2>
                     <p class="text-sm hotel-muted leading-relaxed">{{ $siteSettings['hotel_address'] }}</p>
                     <div class="space-y-1.5 text-sm pt-2">
                         <div><strong>Telepon:</strong> {{ $siteSettings['hotel_phone'] }}</div>

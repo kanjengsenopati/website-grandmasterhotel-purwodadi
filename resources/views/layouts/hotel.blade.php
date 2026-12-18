@@ -92,7 +92,7 @@
                 @endif
                 @if($showBrandText)
                     <div class="shrink-0">
-                        <div class="font-editorial font-bold text-xl tracking-tight leading-none whitespace-nowrap">GRAND MASTER</div>
+                        <div class="font-editorial font-medium text-lg tracking-tight leading-none whitespace-nowrap">GRAND MASTER</div>
                         <div class="text-xs hotel-muted tracking-tight mt-0.5 whitespace-nowrap">Hotel Purwodadi</div>
                     </div>
                 @endif
@@ -191,7 +191,7 @@
                     @endif
                     @if($showBrandText)
                         <div>
-                            <div class="font-editorial text-2xl font-bold text-white leading-none">{{ $siteSettings['site_name'] }}</div>
+                            <div class="font-editorial text-xl font-normal text-white leading-none">{{ $siteSettings['site_name'] }}</div>
                             <div class="text-xs text-amber-300/90 mt-1">★★★★★ Destinasi Premium Purwodadi</div>
                         </div>
                     @endif
@@ -319,7 +319,7 @@
             <div class="flex items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2.5">
                     <span class="px-2.5 py-0.5 rounded-none text-[10px] font-bold uppercase hotel-surface-alt hotel-accent-text">Permintaan Reservasi</span>
-                    <h3 class="font-editorial text-xl sm:text-2xl font-bold leading-none">Hubungi Tim Reservasi</h3>
+                    <h3 class="font-editorial text-lg sm:text-xl font-medium leading-none">Hubungi Tim Reservasi</h3>
                 </div>
                 <button type="button" @click="inquiryOpen = false" class="p-1.5 rounded-none hotel-surface-alt text-xs font-bold cursor-pointer shrink-0">✕</button>
             </div>
