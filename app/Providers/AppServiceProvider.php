@@ -70,6 +70,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with('siteSettings', array_merge([
                 'site_name' => 'Grand Master Hotel Purwodadi',
                 'site_tagline' => 'Kemewahan Elegan di Jantung Kota Purwodadi',
+                'site_logo' => null,
                 'active_theme' => 'grandmaster-signature',
                 'whatsapp_number' => '6281234567890',
                 'hotel_phone' => '(0292) 421888',

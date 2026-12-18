@@ -5,9 +5,13 @@ namespace App\Filament\Pages;
 use App\Models\SiteSetting;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
+use Illuminate\Support\Facades\Storage;
+use Livewire\WithFileUploads;
 
 class ManageSiteSettings extends Page
 {
+    use WithFileUploads;
+
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-swatch';
     protected static string|\UnitEnum|null $navigationGroup = 'Pengaturan Website';
     protected static ?string $navigationLabel = 'Tema & Pengaturan Website';
@@ -17,6 +21,8 @@ class ManageSiteSettings extends Page
 
     public string $site_name = '';
     public string $site_tagline = '';
+    public ?string $site_logo = null;
+    public $site_logo_upload = null;
     public string $active_theme = 'grandmaster-signature';
     public string $whatsapp_number = '';
     public string $hotel_phone = '';
@@ -74,6 +80,7 @@ class ManageSiteSettings extends Page
     {
         $this->site_name = SiteSetting::getValue('site_name', 'Grand Master Hotel Purwodadi') ?? '';
         $this->site_tagline = SiteSetting::getValue('site_tagline', 'Kemewahan Elegan di Jantung Kota Purwodadi') ?? '';
+        $this->site_logo = SiteSetting::getValue('site_logo');
         $this->active_theme = SiteSetting::getValue('active_theme', 'grandmaster-signature') ?? 'grandmaster-signature';
         $this->whatsapp_number = SiteSetting::getValue('whatsapp_number', '6281234567890') ?? '';
         $this->hotel_phone = SiteSetting::getValue('hotel_phone', '(0292) 421888') ?? '';
@@ -103,11 +110,29 @@ class ManageSiteSettings extends Page
         }
     }
 
+    public function removeSiteLogo(): void
+    {
+        if ($this->site_logo && Storage::disk('public')->exists($this->site_logo)) {
+            Storage::disk('public')->delete($this->site_logo);
+        }
+
+        $this->site_logo = null;
+        $this->site_logo_upload = null;
+        SiteSetting::setValue('site_logo', null);
+
+        Notification::make()
+            ->title('Logo publik dihapus')
+            ->body('Website publik kembali menggunakan badge inisial GM.')
+            ->success()
+            ->send();
+    }
+
     public function save(): void
     {
         $this->validate([
             'site_name' => ['required', 'string', 'max:200'],
             'site_tagline' => ['required', 'string', 'max:255'],
+            'site_logo_upload' => ['nullable', 'file', 'mimes:png,jpg,jpeg,webp,svg', 'max:2048'],
             'active_theme' => ['required', 'in:grandmaster-signature,quiet-luxury,dark-royal,modern-tropical'],
             'whatsapp_number' => ['required', 'string', 'max:30'],
             'hotel_phone' => ['nullable', 'string', 'max:50'],
@@ -122,6 +147,17 @@ class ManageSiteSettings extends Page
             'youtube_video_subtitle' => ['nullable', 'string', 'max:400'],
             'youtube_video_url' => ['nullable', 'url', 'max:400'],
         ]);
+
+        if ($this->site_logo_upload) {
+            if ($this->site_logo && Storage::disk('public')->exists($this->site_logo)) {
+                Storage::disk('public')->delete($this->site_logo);
+            }
+
+            $storedPath = Storage::disk('public')->putFile('site-assets', $this->site_logo_upload);
+            $this->site_logo = $storedPath ?: null;
+            $this->site_logo_upload = null;
+            SiteSetting::setValue('site_logo', $this->site_logo);
+        }
 
         foreach ([
             'site_name', 'site_tagline', 'active_theme', 'whatsapp_number',

@@ -1,9 +1,18 @@
+@php
+    $siteLogoPath = $siteSettings['site_logo'] ?? null;
+    $siteLogoUrl = (! empty($siteLogoPath) && \Illuminate\Support\Facades\Storage::disk('public')->exists($siteLogoPath))
+        ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogoPath)
+        : null;
+@endphp
 <!DOCTYPE html>
 <html lang="id" data-hotel-theme="{{ $siteSettings['active_theme'] ?? 'quiet-luxury' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    @if($siteLogoUrl)
+        <link rel="icon" href="{{ $siteLogoUrl }}">
+    @endif
     @if(($siteSettings['allow_search_indexing'] ?? '0') !== '1')
         <meta name="robots" content="noindex, nofollow, noarchive">
     @endif
@@ -73,8 +82,12 @@
     <header class="sticky top-0 z-40 backdrop-blur-md border-b transition-colors" style="background-color: var(--h-nav-bg); border-color: var(--h-border);">
         <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between gap-6">
             <a href="{{ route('hotel.home') }}" class="flex items-center gap-3 shrink-0">
-                <div class="w-10 h-10 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-lg shrink-0 shadow-sm">
-                    GM
+                <div class="w-10 h-10 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-lg shrink-0 shadow-sm overflow-hidden">
+                    @if($siteLogoUrl)
+                        <img src="{{ $siteLogoUrl }}" alt="{{ $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi' }}" class="w-full h-full object-cover">
+                    @else
+                        GM
+                    @endif
                 </div>
                 <div class="shrink-0">
                     <div class="font-editorial font-bold text-xl tracking-tight leading-none whitespace-nowrap">GRAND MASTER</div>
@@ -164,8 +177,12 @@
             {{-- Brand & Social Media --}}
             <div class="md:col-span-5 space-y-5">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-2xl shadow-lg shrink-0">
-                        GM
+                    <div class="w-12 h-12 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-2xl shadow-lg shrink-0 overflow-hidden">
+                        @if($siteLogoUrl)
+                            <img src="{{ $siteLogoUrl }}" alt="{{ $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi' }}" class="w-full h-full object-cover">
+                        @else
+                            GM
+                        @endif
                     </div>
                     <div>
                         <div class="font-editorial text-2xl font-bold text-white leading-none">{{ $siteSettings['site_name'] }}</div>
