@@ -116,11 +116,12 @@
             gap: 14px;
         }
         .gm-logo-thumb {
-            width: 58px;
+            min-width: 58px;
+            max-width: 140px;
             height: 58px;
-            border-radius: 9999px;
-            background: #1F262C;
-            color: #FFFFFF;
+            border-radius: 12px;
+            background: #FFFFFF;
+            color: #1F262C;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -129,13 +130,16 @@
             font-size: 20px;
             overflow: hidden;
             flex-shrink: 0;
-            border: 2px solid rgba(217, 93, 36, 0.35);
-            box-shadow: 0 6px 14px -4px rgba(31, 38, 44, 0.22);
+            padding: 4px 8px;
+            border: 1.5px solid rgba(217, 93, 36, 0.35);
+            box-shadow: 0 6px 14px -4px rgba(31, 38, 44, 0.14);
         }
         .gm-logo-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: 46px;
+            object-fit: contain;
         }
         .gm-logo-preview-card {
             background: #FFFFFF;
@@ -476,21 +480,35 @@
                         </div>
                     </div>
 
-                    <div class="gm-logo-preview-card">
+                    <div class="gm-logo-preview-card" style="gap: 10px;">
                         <div style="font-size:11px; font-weight:700; color:#4B5560; text-transform:uppercase;">Pratinjau Tampilan di Header Publik</div>
-                        <div style="display:flex; align-items:center; gap:10px; padding-top:2px;">
-                            <div style="width:40px; height:40px; border-radius:9999px; background:#D95D24; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:Georgia, serif; font-weight:700; font-size:16px; overflow:hidden; flex-shrink:0;">
-                                @if($previewLogoUrl)
-                                    <img src="{{ $previewLogoUrl }}" alt="Preview" style="width:100%; height:100%; object-fit:cover;">
-                                @else
+                        <div style="display:flex; align-items:center; gap:10px; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(31,38,44,0.08); background: #FFFFFF;">
+                            @if($previewLogoUrl)
+                                <img src="{{ $previewLogoUrl }}" alt="Preview" style="height:44px; width:auto; max-width:200px; object-fit:contain; flex-shrink:0;">
+                            @else
+                                <div style="width:40px; height:40px; border-radius:9999px; background:#D95D24; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:Georgia, serif; font-weight:700; font-size:16px; flex-shrink:0;">
                                     GM
-                                @endif
-                            </div>
-                            <div style="min-width:0;">
-                                <div style="font-family:Georgia, serif; font-weight:700; font-size:16px; color:#1F262C; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $site_name ?: 'GRAND MASTER' }}</div>
-                                <div style="font-size:11.5px; color:#4B5560; margin-top:2px;">Hotel Purwodadi</div>
-                            </div>
+                                </div>
+                            @endif
+
+                            @if(!$previewLogoUrl || $show_brand_text_with_logo)
+                                <div style="min-width:0;">
+                                    <div style="font-family:Georgia, serif; font-weight:700; font-size:16px; color:#1F262C; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $site_name ?: 'GRAND MASTER' }}</div>
+                                    <div style="font-size:11.5px; color:#4B5560; margin-top:2px;">Hotel Purwodadi</div>
+                                </div>
+                            @endif
                         </div>
+
+                        <label class="gm-vis-card {{ $show_brand_text_with_logo ? 'is-on' : '' }}" style="padding: 9px 12px;">
+                            <input type="checkbox" wire:model.live="show_brand_text_with_logo" class="gm-theme-radio">
+                            <div>
+                                <div class="gm-vis-title">Tampilkan Teks Brand di Samping Logo</div>
+                                <div class="gm-vis-desc">Matikan jika logo yang diunggah sudah memuat teks nama hotel.</div>
+                            </div>
+                            <span class="gm-switch {{ $show_brand_text_with_logo ? 'is-on' : '' }}">
+                                <span class="gm-switch-knob"></span>
+                            </span>
+                        </label>
                     </div>
                 </div>
 

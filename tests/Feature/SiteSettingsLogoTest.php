@@ -37,6 +37,17 @@ class SiteSettingsLogoTest extends TestCase
         $resWithLogo->assertOk();
         $resWithLogo->assertSee('<link rel="icon" href="' . $expectedUrl . '">', false);
         $resWithLogo->assertSee($expectedUrl, false);
+        $resWithLogo->assertSee('object-contain', false);
+        $resWithLogo->assertSee('Hotel Purwodadi', false);
+
+        // 3. Toggle teks brand di samping logo = OFF ('0')
+        SiteSetting::setValue('show_brand_text_with_logo', '0');
+
+        $resLogoOnly = $this->get('/');
+        $resLogoOnly->assertOk();
+        $resLogoOnly->assertSee($expectedUrl, false);
+        $resLogoOnly->assertDontSee('>Hotel Purwodadi<', false);
+        $resLogoOnly->assertDontSee('★★★★★ Destinasi Premium Purwodadi', false);
     }
 
     public function test_manage_site_settings_can_upload_and_remove_public_logo(): void
@@ -57,12 +68,14 @@ class SiteSettingsLogoTest extends TestCase
 
         $component = Livewire::test(ManageSiteSettings::class)
             ->set('site_logo_upload', $logo)
+            ->set('show_brand_text_with_logo', false)
             ->call('save')
             ->assertHasNoErrors();
 
         $savedPath = SiteSetting::getValue('site_logo');
         $this->assertNotNull($savedPath);
         $this->assertStringStartsWith('site-assets/', $savedPath);
+        $this->assertSame('0', SiteSetting::getValue('show_brand_text_with_logo'));
         Storage::disk('public')->assertExists($savedPath);
 
         // Hapus logo

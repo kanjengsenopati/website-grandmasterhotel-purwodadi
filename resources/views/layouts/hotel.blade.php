@@ -3,6 +3,7 @@
     $siteLogoUrl = (! empty($siteLogoPath) && \Illuminate\Support\Facades\Storage::disk('public')->exists($siteLogoPath))
         ? \Illuminate\Support\Facades\Storage::disk('public')->url($siteLogoPath)
         : null;
+    $showBrandText = ! $siteLogoUrl || (($siteSettings['show_brand_text_with_logo'] ?? '1') === '1');
 @endphp
 <!DOCTYPE html>
 <html lang="id" data-hotel-theme="{{ $siteSettings['active_theme'] ?? 'quiet-luxury' }}">
@@ -82,17 +83,19 @@
     <header class="sticky top-0 z-40 backdrop-blur-md border-b transition-colors" style="background-color: var(--h-nav-bg); border-color: var(--h-border);">
         <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between gap-6">
             <a href="{{ route('hotel.home') }}" class="flex items-center gap-3 shrink-0">
-                <div class="w-10 h-10 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-lg shrink-0 shadow-sm overflow-hidden">
-                    @if($siteLogoUrl)
-                        <img src="{{ $siteLogoUrl }}" alt="{{ $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi' }}" class="w-full h-full object-cover">
-                    @else
+                @if($siteLogoUrl)
+                    <img src="{{ $siteLogoUrl }}" alt="{{ $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi' }}" class="h-11 sm:h-12 w-auto max-w-[220px] object-contain shrink-0">
+                @else
+                    <div class="w-10 h-10 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-lg shrink-0 shadow-sm">
                         GM
-                    @endif
-                </div>
-                <div class="shrink-0">
-                    <div class="font-editorial font-bold text-xl tracking-tight leading-none whitespace-nowrap">GRAND MASTER</div>
-                    <div class="text-xs hotel-muted tracking-tight mt-0.5 whitespace-nowrap">Hotel Purwodadi</div>
-                </div>
+                    </div>
+                @endif
+                @if($showBrandText)
+                    <div class="shrink-0">
+                        <div class="font-editorial font-bold text-xl tracking-tight leading-none whitespace-nowrap">GRAND MASTER</div>
+                        <div class="text-xs hotel-muted tracking-tight mt-0.5 whitespace-nowrap">Hotel Purwodadi</div>
+                    </div>
+                @endif
             </a>
 
             <nav
@@ -177,17 +180,21 @@
             {{-- Brand & Social Media --}}
             <div class="md:col-span-5 space-y-5">
                 <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-2xl shadow-lg shrink-0 overflow-hidden">
-                        @if($siteLogoUrl)
-                            <img src="{{ $siteLogoUrl }}" alt="{{ $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi' }}" class="w-full h-full object-cover">
-                        @else
+                    @if($siteLogoUrl)
+                        <div class="rounded-xl bg-white/95 px-3 py-1.5 shadow-lg shrink-0 inline-flex items-center">
+                            <img src="{{ $siteLogoUrl }}" alt="{{ $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi' }}" class="h-12 sm:h-14 w-auto max-w-[240px] object-contain">
+                        </div>
+                    @else
+                        <div class="w-12 h-12 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-2xl shadow-lg shrink-0">
                             GM
-                        @endif
-                    </div>
-                    <div>
-                        <div class="font-editorial text-2xl font-bold text-white leading-none">{{ $siteSettings['site_name'] }}</div>
-                        <div class="text-xs text-amber-300/90 mt-1">★★★★★ Destinasi Premium Purwodadi</div>
-                    </div>
+                        </div>
+                    @endif
+                    @if($showBrandText)
+                        <div>
+                            <div class="font-editorial text-2xl font-bold text-white leading-none">{{ $siteSettings['site_name'] }}</div>
+                            <div class="text-xs text-amber-300/90 mt-1">★★★★★ Destinasi Premium Purwodadi</div>
+                        </div>
+                    @endif
                 </div>
 
                 <p class="text-sm text-slate-300 max-w-md leading-relaxed">

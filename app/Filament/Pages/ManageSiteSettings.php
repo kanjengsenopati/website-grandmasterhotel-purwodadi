@@ -23,6 +23,7 @@ class ManageSiteSettings extends Page
     public string $site_tagline = '';
     public ?string $site_logo = null;
     public $site_logo_upload = null;
+    public bool $show_brand_text_with_logo = true;
     public string $active_theme = 'grandmaster-signature';
     public string $whatsapp_number = '';
     public string $hotel_phone = '';
@@ -81,6 +82,7 @@ class ManageSiteSettings extends Page
         $this->site_name = SiteSetting::getValue('site_name', 'Grand Master Hotel Purwodadi') ?? '';
         $this->site_tagline = SiteSetting::getValue('site_tagline', 'Kemewahan Elegan di Jantung Kota Purwodadi') ?? '';
         $this->site_logo = SiteSetting::getValue('site_logo');
+        $this->show_brand_text_with_logo = SiteSetting::getValue('show_brand_text_with_logo', '1') === '1';
         $this->active_theme = SiteSetting::getValue('active_theme', 'grandmaster-signature') ?? 'grandmaster-signature';
         $this->whatsapp_number = SiteSetting::getValue('whatsapp_number', '6281234567890') ?? '';
         $this->hotel_phone = SiteSetting::getValue('hotel_phone', '(0292) 421888') ?? '';
@@ -168,6 +170,7 @@ class ManageSiteSettings extends Page
             SiteSetting::setValue($key, $this->{$key});
         }
 
+        SiteSetting::setValue('show_brand_text_with_logo', $this->show_brand_text_with_logo ? '1' : '0');
         SiteSetting::setValue('allow_search_indexing', $this->allow_search_indexing ? '1' : '0');
 
         foreach (array_keys(self::VISIBILITY_ITEMS) as $visKey) {
