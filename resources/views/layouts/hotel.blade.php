@@ -99,7 +99,7 @@
             </a>
 
             <nav
-                class="hidden lg:flex items-center justify-end gap-5 xl:gap-7 text-[13.5px] font-medium hotel-muted ml-auto"
+                class="hidden lg:flex items-center justify-end gap-2 xl:gap-3 text-[13.5px] font-medium hotel-muted ml-auto"
                 x-data="{
                     activeSection: '{{ request()->routeIs('hotel.virtual-tour') ? 'tour-360' : (request()->routeIs('hotel.room.detail') ? 'kamar' : '') }}',
                     init() {
@@ -278,9 +278,16 @@
         </div>
 
         <div class="border-t border-white/10 py-5 px-5">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-3 text-xs text-slate-400">
                 <div>&copy; {{ date('Y') }} {{ $siteSettings['site_name'] }}. Seluruh hak cipta dilindungi.</div>
-                <a href="/admin" class="px-3 py-1 rounded-none bg-white/5 hover:bg-white/10 text-slate-300 transition">Portal Manajemen Admin →</a>
+                <div class="md:text-center">
+                    <a href="https://wa.me/6281225129109" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">
+                        Web Design by <strong class="text-slate-200 font-semibold">SENOPATI</strong>
+                    </a>
+                </div>
+                <div class="md:text-right">
+                    <a href="/admin" class="inline-block px-3 py-1 rounded-none bg-white/5 hover:bg-white/10 text-slate-300 transition">Portal Manajemen Admin →</a>
+                </div>
             </div>
         </div>
     </footer>
