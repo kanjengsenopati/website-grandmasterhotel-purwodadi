@@ -27,7 +27,7 @@
                 }"
                 @keydown.escape.window="lightboxOpen = false"
             >
-                <div class="hotel-thumb-wrap group relative rounded-[24px] aspect-[16/10] shadow-lg overflow-hidden">
+                <div class="hotel-thumb-wrap group relative rounded-none aspect-[16/10] shadow-lg overflow-hidden">
                     <img
                         :src="images[activeIndex]"
                         alt="{{ $room->name }}"
@@ -40,15 +40,15 @@
                             type="button"
                             @click.stop="prev()"
                             aria-label="Foto sebelumnya"
-                            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center text-lg font-bold shadow-md transition cursor-pointer"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-none bg-black/55 hover:bg-black/75 text-white flex items-center justify-center text-lg font-bold shadow-md transition cursor-pointer"
                         >‹</button>
                         <button
                             type="button"
                             @click.stop="next()"
                             aria-label="Foto berikutnya"
-                            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center text-lg font-bold shadow-md transition cursor-pointer"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-none bg-black/55 hover:bg-black/75 text-white flex items-center justify-center text-lg font-bold shadow-md transition cursor-pointer"
                         >›</button>
-                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm text-white text-xs font-semibold tabular-nums">
+                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-none bg-black/65 backdrop-blur-sm text-white text-xs font-semibold tabular-nums">
                             <span x-text="(activeIndex + 1) + ' / ' + images.length"></span>
                         </div>
                     @endif
@@ -61,7 +61,7 @@
                                 type="button"
                                 @click="activeIndex = {{ $idx }}"
                                 :class="activeIndex === {{ $idx }} ? 'ring-2 ring-amber-500 opacity-100' : 'opacity-70 hover:opacity-100'"
-                                class="rounded-2xl overflow-hidden aspect-[16/10] transition cursor-pointer focus:outline-none shadow-sm"
+                                class="rounded-none overflow-hidden aspect-[16/10] transition cursor-pointer focus:outline-none shadow-sm"
                             >
                                 <img
                                     src="{{ $imgUrl }}"
@@ -85,42 +85,42 @@
                     <button
                         type="button"
                         @click="lightboxOpen = false"
-                        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center cursor-pointer"
+                        class="absolute top-4 right-4 w-10 h-10 rounded-none bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center cursor-pointer"
                     >✕</button>
                     @if(count($galleryImages) > 1)
                         <button
                             type="button"
                             @click.stop="prev()"
-                            class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center cursor-pointer"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-none bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center cursor-pointer"
                         >‹</button>
                         <button
                             type="button"
                             @click.stop="next()"
-                            class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center cursor-pointer"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-none bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center cursor-pointer"
                         >›</button>
                     @endif
                     <img
                         :src="images[activeIndex]"
                         alt="{{ $room->name }}"
                         @click.stop
-                        class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl"
+                        class="max-w-full max-h-[88vh] rounded-none object-contain shadow-2xl"
                     >
                 </div>
 
                 @if($room->virtualTourScene)
-                    <div class="hotel-surface rounded-2xl p-4 flex items-center justify-between gap-4">
+                    <div class="hotel-surface rounded-none p-4 flex items-center justify-between gap-4">
                         <div class="text-xs">
                             <div class="font-bold">Tersedia Tour 360° & VR untuk kamar ini</div>
                             <div class="hotel-muted">Lihat interior ruangan secara interaktif 360 derajat.</div>
                         </div>
-                        <a href="{{ route('hotel.virtual-tour', $room->virtualTourScene->slug) }}" class="hotel-accent-bg px-4 py-2 rounded-xl text-xs font-bold shrink-0">
+                        <a href="{{ route('hotel.virtual-tour', $room->virtualTourScene->slug) }}" class="hotel-accent-bg px-4 py-2 rounded-none text-xs font-bold shrink-0">
                             🌐 Buka Tour 360°
                         </a>
                     </div>
                 @endif
             </div>
 
-            <div class="lg:col-span-5 hotel-surface rounded-[24px] p-6 sm:p-8 space-y-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+            <div class="lg:col-span-5 hotel-surface rounded-none p-6 sm:p-8 space-y-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <div>
                     <div class="text-xs font-bold uppercase hotel-accent-text">{{ $room->category }}</div>
                     <h1 class="font-editorial text-3xl sm:text-4xl font-bold mt-1">{{ $room->name }}</h1>
@@ -132,15 +132,15 @@
                 </div>
 
                 <div class="grid grid-cols-3 gap-3 text-center text-xs">
-                    <div class="hotel-surface-alt rounded-xl p-3">
+                    <div class="hotel-surface-alt rounded-none p-3">
                         <div class="hotel-muted">Luas</div>
                         <div class="font-bold mt-0.5">{{ $room->size_sqm }} m²</div>
                     </div>
-                    <div class="hotel-surface-alt rounded-xl p-3">
+                    <div class="hotel-surface-alt rounded-none p-3">
                         <div class="hotel-muted">Kapasitas</div>
                         <div class="font-bold mt-0.5">{{ $room->max_guests }} Tamu</div>
                     </div>
-                    <div class="hotel-surface-alt rounded-xl p-3">
+                    <div class="hotel-surface-alt rounded-none p-3">
                         <div class="hotel-muted">Kasur</div>
                         <div class="font-bold mt-0.5 truncate" title="{{ $room->bed_type }}">{{ $room->bed_type }}</div>
                     </div>
@@ -153,7 +153,7 @@
                         <div class="text-xs font-bold uppercase hotel-muted mb-2">Fasilitas Kamar</div>
                         <div class="flex flex-wrap gap-2">
                             @foreach($room->amenities as $amenity)
-                                <span class="px-3 py-1.5 rounded-xl text-xs font-medium hotel-surface-alt">✓ {{ $amenity }}</span>
+                                <span class="px-3 py-1.5 rounded-none text-xs font-medium hotel-surface-alt">✓ {{ $amenity }}</span>
                             @endforeach
                         </div>
                     </div>
@@ -162,7 +162,7 @@
                 <button
                     type="button"
                     @click="openInquiry('room', '{{ addslashes($room->name) }}')"
-                    class="w-full hotel-accent-bg py-3.5 px-6 rounded-xl text-sm font-bold shadow-md transition cursor-pointer"
+                    class="w-full hotel-accent-bg py-3.5 px-6 rounded-none text-sm font-bold shadow-md transition cursor-pointer"
                 >
                     Reservasi Kamar Ini via WhatsApp →
                 </button>

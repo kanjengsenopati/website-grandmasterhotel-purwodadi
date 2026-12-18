@@ -73,10 +73,10 @@
                 <p class="text-sm hotel-muted mt-1">Jelajahi kompleks Grand Master Hotel Purwodadi dari Gerbang Masuk hingga Lobby, Restoran, Ballroom, dan Waterpark dengan panah lantai interaktif.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="btn-autorotate" onclick="toggleAutoRotate()" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold hotel-surface hover:opacity-80 transition cursor-pointer">
+                <button type="button" id="btn-autorotate" onclick="toggleAutoRotate()" class="px-3.5 py-2.5 rounded-none text-xs font-semibold hotel-surface hover:opacity-80 transition cursor-pointer">
                     ⏸ Hentikan Putar
                 </button>
-                <button type="button" @click="openInquiry('general', 'Jadwal Survey Lokasi / Reservasi dari Tour 360° & Street View')" class="hotel-accent-bg px-5 py-2.5 rounded-xl text-xs font-bold shadow-sm cursor-pointer">
+                <button type="button" @click="openInquiry('general', 'Jadwal Survey Lokasi / Reservasi dari Tour 360° & Street View')" class="hotel-accent-bg px-5 py-2.5 rounded-none text-xs font-bold shadow-sm cursor-pointer">
                     Reservasi via WhatsApp
                 </button>
             </div>
@@ -88,7 +88,7 @@
                 type="button"
                 @click="tourTab = 'public'; switchScene('{{ $publicScenes->first()->slug ?? 'main-gate' }}')"
                 :class="tourTab === 'public' ? 'hotel-accent-bg shadow-sm' : 'hotel-surface'"
-                class="px-5 py-2.5 rounded-full text-xs font-bold transition cursor-pointer"
+                class="px-5 py-2.5 rounded-none text-xs font-bold transition cursor-pointer"
             >
                 🗺️ Area Publik — Street View ({{ $publicScenes->count() }} Titik)
             </button>
@@ -96,7 +96,7 @@
                 type="button"
                 @click="tourTab = 'rooms'; switchScene('{{ $roomScenes->first()->slug ?? 'executive-suite' }}')"
                 :class="tourTab === 'rooms' ? 'hotel-accent-bg shadow-sm' : 'hotel-surface'"
-                class="px-5 py-2.5 rounded-full text-xs font-bold transition cursor-pointer"
+                class="px-5 py-2.5 rounded-none text-xs font-bold transition cursor-pointer"
             >
                 🛏️ Interior Kamar & Suite ({{ $roomScenes->count() }} Titik)
             </button>
@@ -104,23 +104,23 @@
 
         {{-- Street View 360° & Synced Stereo VR Container --}}
         @if($activeScene)
-            <div class="hotel-surface rounded-[24px] overflow-hidden shadow-xl">
+            <div class="hotel-surface rounded-none overflow-hidden shadow-xl">
                 <div id="vr-wrapper" class="relative bg-[#11161b]" style="height: 580px; min-height: 580px;">
                     <div id="panorama-main" class="w-full h-full" style="height: 580px; min-height: 580px;"></div>
 
                     {{-- Top-Left Street View Location Pill --}}
-                    <div class="absolute top-4 left-4 z-20 bg-black/65 backdrop-blur-md text-white px-4 py-2 rounded-2xl border border-white/15 max-w-xs">
+                    <div class="absolute top-4 left-4 z-20 bg-black/65 backdrop-blur-md text-white px-4 py-2 rounded-none border border-white/15 max-w-xs">
                         <div id="hud-category" class="text-[10px] font-bold uppercase text-amber-300">{{ $activeScene->category }}</div>
                         <div id="hud-title" class="text-sm font-bold leading-tight">{{ $activeScene->title }}</div>
                     </div>
 
                     {{-- Bottom-Left Interactive Street View Mini-Map --}}
-                    <div x-show="tourTab === 'public'" class="hidden sm:block absolute bottom-4 left-4 z-20 bg-black/75 backdrop-blur-md rounded-2xl p-3 border border-white/20 text-white w-64 shadow-2xl">
+                    <div x-show="tourTab === 'public'" class="hidden sm:block absolute bottom-4 left-4 z-20 bg-black/75 backdrop-blur-md rounded-none p-3 border border-white/20 text-white w-64 shadow-2xl">
                         <div class="flex items-center justify-between text-[10px] font-bold uppercase text-white/75 mb-1.5">
                             <span>Denah Street View</span>
                             <span class="text-emerald-400">● Live Compass</span>
                         </div>
-                        <svg viewBox="0 0 240 120" class="w-full h-28 rounded-xl bg-[#182028] border border-white/10">
+                        <svg viewBox="0 0 240 120" class="w-full h-28 rounded-none bg-[#182028] border border-white/10">
                             {{-- Jalur Street View --}}
                             <path d="M24 95 L72 95 L120 65 L172 35 M120 65 L172 92 M120 65 L212 65 M172 35 L212 65" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/>
 
@@ -158,10 +158,10 @@
                     </div>
 
                     {{-- Bottom-Right Zoom & Fullscreen HUD --}}
-                    <div class="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-black/60 backdrop-blur-md p-1.5 rounded-xl border border-white/15 text-white">
-                        <button type="button" onclick="zoomPanorama(-12)" class="px-2.5 py-1.5 rounded-lg hover:bg-white/15 text-xs font-bold cursor-pointer" title="Perbesar">+</button>
-                        <button type="button" onclick="zoomPanorama(12)" class="px-2.5 py-1.5 rounded-lg hover:bg-white/15 text-xs font-bold cursor-pointer" title="Perkecil">−</button>
-                        <button type="button" onclick="toggleFullscreenViewer()" class="px-2.5 py-1.5 rounded-lg hover:bg-white/15 text-xs font-semibold cursor-pointer" title="Layar Penuh">⛶</button>
+                    <div class="absolute bottom-4 right-4 z-20 flex items-center gap-1.5 bg-black/60 backdrop-blur-md p-1.5 rounded-none border border-white/15 text-white">
+                        <button type="button" onclick="zoomPanorama(-12)" class="px-2.5 py-1.5 rounded-none hover:bg-white/15 text-xs font-bold cursor-pointer" title="Perbesar">+</button>
+                        <button type="button" onclick="zoomPanorama(12)" class="px-2.5 py-1.5 rounded-none hover:bg-white/15 text-xs font-bold cursor-pointer" title="Perkecil">−</button>
+                        <button type="button" onclick="toggleFullscreenViewer()" class="px-2.5 py-1.5 rounded-none hover:bg-white/15 text-xs font-semibold cursor-pointer" title="Layar Penuh">⛶</button>
                     </div>
                 </div>
 
@@ -182,7 +182,7 @@
                             type="button"
                             id="thumb-{{ $scene->slug }}"
                             onclick="switchScene('{{ $scene->slug }}')"
-                            class="scene-thumb group hotel-thumb-wrap rounded-xl text-left border-2 transition cursor-pointer {{ $activeScene->slug === $scene->slug ? 'border-[#D95D24]' : 'border-transparent' }}"
+                            class="scene-thumb group hotel-thumb-wrap rounded-none text-left border-2 transition cursor-pointer {{ $activeScene->slug === $scene->slug ? 'border-[#D95D24]' : 'border-transparent' }}"
                         >
                             <div class="h-20 w-full overflow-hidden">
                                 <img src="{{ $scene->panorama_url }}" alt="{{ $scene->title }}" class="hotel-thumb-img w-full h-full object-cover" loading="lazy">
@@ -201,7 +201,7 @@
                             type="button"
                             id="thumb-{{ $scene->slug }}"
                             onclick="switchScene('{{ $scene->slug }}')"
-                            class="scene-thumb group hotel-thumb-wrap rounded-xl text-left border-2 transition cursor-pointer {{ $activeScene->slug === $scene->slug ? 'border-[#D95D24]' : 'border-transparent' }}"
+                            class="scene-thumb group hotel-thumb-wrap rounded-none text-left border-2 transition cursor-pointer {{ $activeScene->slug === $scene->slug ? 'border-[#D95D24]' : 'border-transparent' }}"
                         >
                             <div class="h-24 w-full overflow-hidden">
                                 <img src="{{ $scene->panorama_url }}" alt="{{ $scene->title }}" class="hotel-thumb-img w-full h-full object-cover" loading="lazy">

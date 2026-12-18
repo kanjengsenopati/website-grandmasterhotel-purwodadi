@@ -86,7 +86,7 @@
                 @if($siteLogoUrl)
                     <img src="{{ $siteLogoUrl }}" alt="{{ $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi' }}" class="h-11 sm:h-12 w-auto max-w-[220px] object-contain shrink-0">
                 @else
-                    <div class="w-10 h-10 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-lg shrink-0 shadow-sm">
+                    <div class="w-10 h-10 rounded-none hotel-accent-bg flex items-center justify-center font-editorial font-bold text-lg shrink-0 shadow-sm">
                         GM
                     </div>
                 @endif
@@ -149,7 +149,7 @@
             <button
                 type="button"
                 @click="mobileMenu = !mobileMenu"
-                class="lg:hidden p-2.5 rounded-xl hotel-surface shrink-0"
+                class="lg:hidden p-2.5 rounded-none hotel-surface shrink-0"
                 aria-label="Menu"
             >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -181,11 +181,11 @@
             <div class="md:col-span-5 space-y-5">
                 <div class="flex items-center gap-3.5">
                     @if($siteLogoUrl)
-                        <div class="rounded-xl bg-white/95 px-3 py-1.5 shadow-lg shrink-0 inline-flex items-center">
+                        <div class="rounded-none bg-white/95 px-3 py-1.5 shadow-lg shrink-0 inline-flex items-center">
                             <img src="{{ $siteLogoUrl }}" alt="{{ $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi' }}" class="h-12 sm:h-14 w-auto max-w-[240px] object-contain">
                         </div>
                     @else
-                        <div class="w-12 h-12 rounded-full hotel-accent-bg flex items-center justify-center font-editorial font-bold text-2xl shadow-lg shrink-0">
+                        <div class="w-12 h-12 rounded-none hotel-accent-bg flex items-center justify-center font-editorial font-bold text-2xl shadow-lg shrink-0">
                             GM
                         </div>
                     @endif
@@ -215,25 +215,25 @@
                         <div class="text-[11px] font-bold uppercase text-slate-400 mb-2.5">Ikuti Kami di Media Sosial</div>
                         <div class="flex flex-wrap items-center gap-2.5">
                             @if(!empty($siteSettings['instagram_url']))
-                                <a href="{{ $siteSettings['instagram_url'] }}" target="_blank" rel="noopener" aria-label="Instagram" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-semibold text-white transition">
+                                <a href="{{ $siteSettings['instagram_url'] }}" target="_blank" rel="noopener" aria-label="Instagram" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-none bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-semibold text-white transition">
                                     <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm9.35 1.45a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>
                                     <span>Instagram</span>
                                 </a>
                             @endif
                             @if(!empty($siteSettings['facebook_url']))
-                                <a href="{{ $siteSettings['facebook_url'] }}" target="_blank" rel="noopener" aria-label="Facebook" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-semibold text-white transition">
+                                <a href="{{ $siteSettings['facebook_url'] }}" target="_blank" rel="noopener" aria-label="Facebook" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-none bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-semibold text-white transition">
                                     <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.95c-.28-.04-1.24-.12-2.36-.12-2.33 0-3.94 1.42-3.94 4.04V11H7.7v3h2.6v8h3.2z"/></svg>
                                     <span>Facebook</span>
                                 </a>
                             @endif
                             @if(!empty($siteSettings['tiktok_url']))
-                                <a href="{{ $siteSettings['tiktok_url'] }}" target="_blank" rel="noopener" aria-label="TikTok" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-semibold text-white transition">
+                                <a href="{{ $siteSettings['tiktok_url'] }}" target="_blank" rel="noopener" aria-label="TikTok" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-none bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-semibold text-white transition">
                                     <svg class="w-4 h-4 text-rose-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.87a8.16 8.16 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.3z"/></svg>
                                     <span>TikTok</span>
                                 </a>
                             @endif
                             @if(!empty($siteSettings['youtube_url']))
-                                <a href="{{ $siteSettings['youtube_url'] }}" target="_blank" rel="noopener" aria-label="YouTube" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-semibold text-white transition">
+                                <a href="{{ $siteSettings['youtube_url'] }}" target="_blank" rel="noopener" aria-label="YouTube" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-none bg-white/8 hover:bg-white/15 border border-white/12 text-xs font-semibold text-white transition">
                                     <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3.01 3.01 0 0 0-2.12-2.13C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.57A3.01 3.01 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.01 3.01 0 0 0 2.12 2.13c1.88.57 9.38.57 9.38.57s7.5 0 9.38-.57a3.01 3.01 0 0 0 2.12-2.13A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
                                     <span>YouTube</span>
                                 </a>
@@ -259,7 +259,7 @@
             {{-- Kontak & CTA --}}
             <div class="md:col-span-4 space-y-4 text-sm">
                 <div class="font-bold text-white uppercase text-xs tracking-wide">Alamat &amp; Reservasi</div>
-                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5 text-xs text-slate-300">
+                <div class="p-4 rounded-none bg-white/5 border border-white/10 space-y-2.5 text-xs text-slate-300">
                     <p class="leading-relaxed text-slate-200">📍 {{ $siteSettings['hotel_address'] }}</p>
                     <div>📞 Telp: <strong class="text-white">{{ $siteSettings['hotel_phone'] }}</strong></div>
                     <div>✉️ Email: <strong class="text-white">{{ $siteSettings['hotel_email'] }}</strong></div>
@@ -268,7 +268,7 @@
                         <button
                             type="button"
                             @click="openInquiry('room', 'Reservasi dari Footer')"
-                            class="w-full hotel-accent-bg py-2.5 px-4 rounded-xl text-xs font-bold shadow-md transition cursor-pointer"
+                            class="w-full hotel-accent-bg py-2.5 px-4 rounded-none text-xs font-bold shadow-md transition cursor-pointer"
                         >
                             Reservasi Cepat via WhatsApp →
                         </button>
@@ -280,7 +280,7 @@
         <div class="border-t border-white/10 py-5 px-5">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
                 <div>&copy; {{ date('Y') }} {{ $siteSettings['site_name'] }}. Seluruh hak cipta dilindungi.</div>
-                <a href="/admin" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition">Portal Manajemen Admin →</a>
+                <a href="/admin" class="px-3 py-1 rounded-none bg-white/5 hover:bg-white/10 text-slate-300 transition">Portal Manajemen Admin →</a>
             </div>
         </div>
     </footer>
@@ -290,7 +290,7 @@
         <button
             type="button"
             @click="openInquiry('general', 'Pertanyaan Umum')"
-            class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-2xl transition cursor-pointer"
+            class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 rounded-none bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-2xl transition cursor-pointer"
         >
             <span>💬</span>
             <span class="hidden sm:inline">Chat WhatsApp</span>
@@ -306,15 +306,15 @@
     >
         <div
             @click.away="inquiryOpen = false"
-            class="hotel-surface no-scrollbar rounded-[24px] max-w-4xl w-full p-4 sm:p-5 shadow-2xl space-y-3 max-h-[96vh] overflow-y-auto"
+            class="hotel-surface no-scrollbar rounded-none max-w-4xl w-full p-4 sm:p-5 shadow-2xl space-y-3 max-h-[96vh] overflow-y-auto"
         >
             {{-- Header 1 Baris Ringkas (Sesuai Petunjuk Kotak Biru) --}}
             <div class="flex items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase hotel-surface-alt hotel-accent-text">Permintaan Reservasi</span>
+                    <span class="px-2.5 py-0.5 rounded-none text-[10px] font-bold uppercase hotel-surface-alt hotel-accent-text">Permintaan Reservasi</span>
                     <h3 class="font-editorial text-xl sm:text-2xl font-bold leading-none">Hubungi Tim Reservasi</h3>
                 </div>
-                <button type="button" @click="inquiryOpen = false" class="p-1.5 rounded-lg hotel-surface-alt text-xs font-bold cursor-pointer shrink-0">✕</button>
+                <button type="button" @click="inquiryOpen = false" class="p-1.5 rounded-none hotel-surface-alt text-xs font-bold cursor-pointer shrink-0">✕</button>
             </div>
 
             <form method="POST" action="{{ route('hotel.inquiry.store') }}" class="space-y-2.5 text-sm">
@@ -323,7 +323,7 @@
                 <input type="hidden" name="reference_name" :value="computedReference()">
 
                 {{-- Layanan Non-Kamar (MICE / Dining / Promo) jika dibuka dari section tersebut --}}
-                <div x-show="inquiryType !== 'room' && referenceName" class="px-3 py-1.5 rounded-xl hotel-surface-alt flex items-center justify-between gap-2 text-xs">
+                <div x-show="inquiryType !== 'room' && referenceName" class="px-3 py-1.5 rounded-none hotel-surface-alt flex items-center justify-between gap-2 text-xs">
                     <div>
                         <span class="font-bold uppercase hotel-accent-text text-[10px] mr-1.5">Layanan Dipilih:</span>
                         <strong x-text="referenceName"></strong>
@@ -343,7 +343,7 @@
                         <template x-for="room in roomOptions" :key="room.id">
                             <div
                                 :class="room.selected ? 'border-amber-600 bg-amber-50/40 dark:bg-amber-950/15' : 'border-transparent hotel-surface-alt'"
-                                class="rounded-xl px-3 py-2 border-2 transition flex items-center justify-between gap-2"
+                                class="rounded-none px-3 py-2 border-2 transition flex items-center justify-between gap-2"
                             >
                                 <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
                                     <input
@@ -366,13 +366,13 @@
                                     <button
                                         type="button"
                                         @click="room.qty = Math.max(1, room.qty - 1)"
-                                        class="w-6 h-6 rounded-lg hotel-surface text-xs font-bold flex items-center justify-center cursor-pointer"
+                                        class="w-6 h-6 rounded-none hotel-surface text-xs font-bold flex items-center justify-center cursor-pointer"
                                     >−</button>
                                     <span class="w-4 text-center text-xs font-bold tabular-nums" x-text="room.qty"></span>
                                     <button
                                         type="button"
                                         @click="room.qty = Math.min(20, room.qty + 1)"
-                                        class="w-6 h-6 rounded-lg hotel-surface text-xs font-bold flex items-center justify-center cursor-pointer"
+                                        class="w-6 h-6 rounded-none hotel-surface text-xs font-bold flex items-center justify-center cursor-pointer"
                                     >+</button>
                                 </div>
                             </div>
@@ -380,7 +380,7 @@
                     </div>
 
                     {{-- Ringkasan Estimasi Total Otomatis --}}
-                    <div x-show="selectedRooms().length > 0" class="px-3.5 py-2 rounded-xl hotel-surface-alt flex items-center justify-between gap-3 text-xs border" style="border-color: var(--h-border);">
+                    <div x-show="selectedRooms().length > 0" class="px-3.5 py-2 rounded-none hotel-surface-alt flex items-center justify-between gap-3 text-xs border" style="border-color: var(--h-border);">
                         <div>
                             <span class="font-semibold">Estimasi Total (<span x-text="nightsCount()"></span> malam)</span>
                             <span class="text-[11px] hotel-muted ml-2" x-text="'• ' + formatRp(totalPerNight()) + ' / malam'"></span>
@@ -393,36 +393,36 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
                         <label class="block text-[11px] font-semibold hotel-muted mb-1">Nama Lengkap *</label>
-                        <input type="text" name="guest_name" placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 rounded-xl hotel-surface-alt border-0 text-xs" required>
+                        <input type="text" name="guest_name" placeholder="Contoh: Budi Santoso" class="w-full px-3 py-2 rounded-none hotel-surface-alt border-0 text-xs" required>
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold hotel-muted mb-1">Nomor WhatsApp *</label>
-                        <input type="text" name="guest_phone" placeholder="0812xxxxxxxx" class="w-full px-3 py-2 rounded-xl hotel-surface-alt border-0 text-xs" required>
+                        <input type="text" name="guest_phone" placeholder="0812xxxxxxxx" class="w-full px-3 py-2 rounded-none hotel-surface-alt border-0 text-xs" required>
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold hotel-muted mb-1">Catatan Tambahan (Opsional)</label>
-                        <input type="text" name="notes" placeholder="Permintaan khusus / detail acara..." class="w-full px-3 py-2 rounded-xl hotel-surface-alt border-0 text-xs">
+                        <input type="text" name="notes" placeholder="Permintaan khusus / detail acara..." class="w-full px-3 py-2 rounded-none hotel-surface-alt border-0 text-xs">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <div>
                         <label class="block text-[11px] font-semibold hotel-muted mb-1">Check-in</label>
-                        <input type="date" name="check_in" x-model="checkIn" class="w-full px-3 py-2 rounded-xl hotel-surface-alt border-0 text-xs">
+                        <input type="date" name="check_in" x-model="checkIn" class="w-full px-3 py-2 rounded-none hotel-surface-alt border-0 text-xs">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold hotel-muted mb-1">Check-out</label>
-                        <input type="date" name="check_out" x-model="checkOut" class="w-full px-3 py-2 rounded-xl hotel-surface-alt border-0 text-xs">
+                        <input type="date" name="check_out" x-model="checkOut" class="w-full px-3 py-2 rounded-none hotel-surface-alt border-0 text-xs">
                     </div>
                     <div>
                         <label class="block text-[11px] font-semibold hotel-muted mb-1">Jumlah Tamu</label>
-                        <input type="number" name="guests_count" x-model="guestsCount" min="1" class="w-full px-3 py-2 rounded-xl hotel-surface-alt border-0 text-xs">
+                        <input type="number" name="guests_count" x-model="guestsCount" min="1" class="w-full px-3 py-2 rounded-none hotel-surface-alt border-0 text-xs">
                     </div>
                 </div>
 
                 <div class="flex items-center justify-end gap-2.5 pt-1">
-                    <button type="button" @click="inquiryOpen = false" class="px-4 py-2 rounded-xl text-xs font-semibold hotel-surface-alt cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer">
+                    <button type="button" @click="inquiryOpen = false" class="px-4 py-2 rounded-none text-xs font-semibold hotel-surface-alt cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-none text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer">
                         Simpan &amp; Lanjut ke WhatsApp →
                     </button>
                 </div>
