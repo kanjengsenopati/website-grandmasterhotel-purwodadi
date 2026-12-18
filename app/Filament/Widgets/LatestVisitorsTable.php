@@ -36,6 +36,18 @@ class LatestVisitorsTable extends TableWidget
                     ->label('Lokasi')
                     ->searchable()
                     ->placeholder('-'),
+                TextColumn::make('isp')
+                    ->label('ISP / Jaringan')
+                    ->searchable()
+                    ->placeholder('-')
+                    ->limit(32)
+                    ->tooltip(fn ($record) => $record->isp),
+                TextColumn::make('path')
+                    ->label('Halaman')
+                    ->badge()
+                    ->color('gray')
+                    ->searchable()
+                    ->placeholder('/'),
                 TextColumn::make('browser')
                     ->label('Browser')
                     ->badge()

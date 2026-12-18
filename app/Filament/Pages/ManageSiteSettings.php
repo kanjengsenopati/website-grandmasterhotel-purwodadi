@@ -36,6 +36,7 @@ class ManageSiteSettings extends Page
     public string $youtube_video_url = '';
 
     // Kontrol Visibilitas Semua Section & Komponen Publik
+    public bool $allow_search_indexing = false;
     public bool $vis_hero_inquiry = true;
     public bool $vis_rooms = true;
     public bool $vis_youtube_video = true;
@@ -88,6 +89,7 @@ class ManageSiteSettings extends Page
         $this->youtube_video_title = SiteSetting::getValue('youtube_video_title', 'Pesona Kemewahan Grand Master Hotel Purwodadi') ?? '';
         $this->youtube_video_subtitle = SiteSetting::getValue('youtube_video_subtitle', '') ?? '';
         $this->youtube_video_url = SiteSetting::getValue('youtube_video_url', '') ?? '';
+        $this->allow_search_indexing = SiteSetting::getValue('allow_search_indexing', '0') === '1';
 
         foreach (array_keys(self::VISIBILITY_ITEMS) as $visKey) {
             $this->{$visKey} = SiteSetting::getValue($visKey, '1') === '1';
@@ -129,6 +131,8 @@ class ManageSiteSettings extends Page
         ] as $key) {
             SiteSetting::setValue($key, $this->{$key});
         }
+
+        SiteSetting::setValue('allow_search_indexing', $this->allow_search_indexing ? '1' : '0');
 
         foreach (array_keys(self::VISIBILITY_ITEMS) as $visKey) {
             SiteSetting::setValue($visKey, $this->{$visKey} ? '1' : '0');

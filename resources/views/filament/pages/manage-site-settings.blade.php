@@ -480,6 +480,34 @@
             </div>
         </div>
 
+        {{-- Kartu 5: Status Publikasi & Proteksi Pre-Launch (SEO / Indexing) --}}
+        <div class="gm-settings-card">
+            <div class="gm-settings-head">
+                <div>
+                    <h2 class="gm-settings-title">Status Publikasi &amp; Indexing Mesin Pencari (Pre-Launch)</h2>
+                    <p class="gm-settings-sub">Matikan saat website masih tahap pengembangan agar tidak diindeks Google. Aktifkan saat website resmi dipublikasikan.</p>
+                </div>
+                @if($allow_search_indexing)
+                    <span class="gm-active-pill">● Publik (Indexing Aktif)</span>
+                @else
+                    <span class="gm-active-pill" style="background: rgba(217, 119, 6, 0.12); color: #B45309; border-color: rgba(217, 119, 6, 0.25);">● Mode Pre-Launch (Noindex Aktif)</span>
+                @endif
+            </div>
+
+            <label class="gm-vis-card {{ $allow_search_indexing ? 'is-on' : '' }}" style="max-width: 100%;">
+                <input type="checkbox" wire:model.live="allow_search_indexing" class="gm-theme-radio">
+                <div>
+                    <div class="gm-vis-title">Izinkan Indexing Mesin Pencari (Google, Bing, dll.)</div>
+                    <div class="gm-vis-desc">
+                        Saat <strong>NONAKTIF</strong>, website otomatis mengirim header <code>X-Robots-Tag: noindex, nofollow</code>, meta robots noindex, dan <code>/robots.txt</code> mengatur <code>Disallow: /</code>.
+                    </div>
+                </div>
+                <span class="gm-switch {{ $allow_search_indexing ? 'is-on' : '' }}">
+                    <span class="gm-switch-knob"></span>
+                </span>
+            </label>
+        </div>
+
         <div class="gm-save-row">
             <button type="submit" wire:loading.attr="disabled" class="gm-save-btn">
                 <span wire:loading.remove wire:target="save">✓ Simpan Semua Pengaturan</span>

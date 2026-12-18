@@ -9,6 +9,7 @@ class WebVisit extends Model
     protected $fillable = [
         'ip_address',
         'location',
+        'isp',
         'browser',
         'device',
         'path',

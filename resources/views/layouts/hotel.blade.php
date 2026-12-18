@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @if(($siteSettings['allow_search_indexing'] ?? '0') !== '1')
+        <meta name="robots" content="noindex, nofollow, noarchive">
+    @endif
     <title>@yield('title', $siteSettings['site_name'] ?? 'Grand Master Hotel Purwodadi')</title>
     <meta name="description" content="@yield('meta_description', $siteSettings['site_tagline'] ?? 'Hotel premium high-class terbaik di Purwodadi dengan kamar mewah, Grand Ballroom, Dining, Waterpark, dan Tour 360° VR.')">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -403,5 +407,42 @@
     </div>
 
     @stack('scripts')
+
+    {{-- Hybrid Anti-Bot Visitor Beacon (Hanya browser nyata yang mengeksekusi JS & memiliki layar valid) --}}
+    <script>
+        (function () {
+            if (navigator.webdriver) return;
+            var sendBeacon = function () {
+                try {
+                    var tokenEl = document.querySelector('meta[name="csrf-token"]');
+                    if (!tokenEl) return;
+                    var sw = window.screen ? (window.screen.width || 0) : 0;
+                    var sh = window.screen ? (window.screen.height || 0) : 0;
+                    if (sw < 100 || sh < 100) return;
+                    fetch('{{ route('hotel.track-visit') }}', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        keepalive: true,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': tokenEl.getAttribute('content') || '',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: JSON.stringify({
+                            path: window.location.pathname || '/',
+                            sw: sw,
+                            sh: sh
+                        })
+                    }).catch(function () {});
+                } catch (e) {}
+            };
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(sendBeacon, { timeout: 1500 });
+            } else {
+                window.setTimeout(sendBeacon, 350);
+            }
+        })();
+    </script>
 </body>
 </html>
