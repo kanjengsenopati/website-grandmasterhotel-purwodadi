@@ -381,24 +381,70 @@ class AdminPanelProvider extends PanelProvider
                         overflow: hidden !important;
                     }
 
-                    /* Grid 3 Kolom Konsisten untuk Semua Multi-Gambar FilePond */
+                    /* Grid 3 Kolom Konsisten & Thumbnail Penuh 4:3 untuk Semua Multi-Gambar FilePond */
                     .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--list {
                         display: flex !important;
                         flex-wrap: wrap !important;
-                        gap: 0.5rem !important;
+                        gap: 0.65rem !important;
+                        position: relative !important;
+                        height: auto !important;
                     }
                     .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--item {
+                        position: relative !important;
+                        transform: none !important;
                         width: 100% !important;
+                        height: auto !important;
+                        aspect-ratio: 4 / 3 !important;
                         margin: 0 !important;
+                        border-radius: 14px !important;
+                        overflow: hidden !important;
+                        background: transparent !important;
+                        box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.14) !important;
+                    }
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--file-info,
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--image-preview-overlay {
+                        display: none !important;
+                    }
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--item-panel,
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--file-wrapper,
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--file,
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--image-preview-wrapper,
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--image-preview {
+                        background: transparent !important;
+                        border-radius: 14px !important;
+                        height: 100% !important;
+                        width: 100% !important;
+                        padding: 0 !important;
+                        margin: 0 !important;
+                    }
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--image-clip,
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--image-bitmap,
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--image-bitmap canvas,
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--image-preview img {
+                        width: 100% !important;
+                        height: 100% !important;
+                        max-height: none !important;
+                        object-fit: cover !important;
+                    }
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--action-remove-item {
+                        top: 8px !important;
+                        left: 8px !important;
+                        background-color: rgba(15, 23, 42, 0.72) !important;
+                        color: #FFFFFF !important;
+                        z-index: 20 !important;
+                        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+                    }
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--action-remove-item:hover {
+                        background-color: #DC2626 !important;
                     }
                     @media (min-width: 480px) {
                         .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--item {
-                            width: calc(50% - 0.5rem) !important;
+                            width: calc(50% - 0.35rem) !important;
                         }
                     }
                     @media (min-width: 768px) {
                         .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--item {
-                            width: calc(33.3333% - 0.5rem) !important;
+                            width: calc(33.3333% - 0.45rem) !important;
                         }
                     }
                 </style>
