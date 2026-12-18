@@ -55,7 +55,7 @@
                 </div>
 
                 @if(count($galleryImages) > 1)
-                    <div class="grid grid-cols-3 gap-3">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         @foreach($galleryImages as $idx => $imgUrl)
                             <button
                                 type="button"

@@ -381,7 +381,7 @@ class AdminPanelProvider extends PanelProvider
                         overflow: hidden !important;
                     }
 
-                    /* Grid 3 Kolom Konsisten & Thumbnail Penuh 4:3 untuk Semua Multi-Gambar FilePond */
+                    /* Grid 4 Kolom Konsisten & Thumbnail Penuh 4:3 untuk Semua Multi-Gambar FilePond */
                     .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--list {
                         display: flex !important;
                         flex-wrap: wrap !important;
@@ -444,7 +444,7 @@ class AdminPanelProvider extends PanelProvider
                     }
                     @media (min-width: 768px) {
                         .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--item {
-                            width: calc(33.3333% - 0.45rem) !important;
+                            width: calc(25% - 0.5rem) !important;
                         }
                     }
                 </style>
