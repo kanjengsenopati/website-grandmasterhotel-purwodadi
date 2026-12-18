@@ -103,6 +103,8 @@ class RoomForm
                             ->image()
                             ->multiple()
                             ->reorderable()
+                            ->panelLayout('grid')
+                            ->imagePreviewHeight('150')
                             ->disk('public')
                             ->directory('rooms')
                             ->columnSpanFull(),

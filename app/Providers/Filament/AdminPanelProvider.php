@@ -380,6 +380,27 @@ class AdminPanelProvider extends PanelProvider
                         border-radius: 18px !important;
                         overflow: hidden !important;
                     }
+
+                    /* Grid 3 Kolom Konsisten untuk Semua Multi-Gambar FilePond */
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--list {
+                        display: flex !important;
+                        flex-wrap: wrap !important;
+                        gap: 0.5rem !important;
+                    }
+                    .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--item {
+                        width: 100% !important;
+                        margin: 0 !important;
+                    }
+                    @media (min-width: 480px) {
+                        .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--item {
+                            width: calc(50% - 0.5rem) !important;
+                        }
+                    }
+                    @media (min-width: 768px) {
+                        .fi-fo-file-upload .filepond--root[data-style-panel-layout~='grid'] .filepond--item {
+                            width: calc(33.3333% - 0.5rem) !important;
+                        }
+                    }
                 </style>
                 HTML)
             )

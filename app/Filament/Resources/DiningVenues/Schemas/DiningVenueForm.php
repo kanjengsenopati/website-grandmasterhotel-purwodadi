@@ -59,6 +59,8 @@ class DiningVenueForm
                             ->image()
                             ->multiple()
                             ->reorderable()
+                            ->panelLayout('grid')
+                            ->imagePreviewHeight('150')
                             ->disk('public')
                             ->directory('dining')
                             ->columnSpanFull(),

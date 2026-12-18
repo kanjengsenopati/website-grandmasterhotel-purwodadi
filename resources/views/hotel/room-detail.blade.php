@@ -9,10 +9,104 @@
         </a>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-7 space-y-4">
-                <div class="hotel-thumb-wrap group rounded-[24px] aspect-[16/10] shadow-lg">
-                    <img src="{{ $room->cover_image }}" alt="{{ $room->name }}" class="hotel-thumb-img w-full h-full object-cover">
+            @php
+                $galleryImages = $room->gallery_images;
+            @endphp
+            <div
+                class="lg:col-span-7 space-y-4"
+                x-data="{
+                    images: @js($galleryImages),
+                    activeIndex: 0,
+                    lightboxOpen: false,
+                    prev() {
+                        this.activeIndex = (this.activeIndex - 1 + this.images.length) % this.images.length;
+                    },
+                    next() {
+                        this.activeIndex = (this.activeIndex + 1) % this.images.length;
+                    }
+                }"
+                @keydown.escape.window="lightboxOpen = false"
+            >
+                <div class="hotel-thumb-wrap group relative rounded-[24px] aspect-[16/10] shadow-lg overflow-hidden">
+                    <img
+                        :src="images[activeIndex]"
+                        alt="{{ $room->name }}"
+                        @click="lightboxOpen = true"
+                        class="hotel-thumb-img w-full h-full object-cover cursor-zoom-in"
+                    >
+
+                    @if(count($galleryImages) > 1)
+                        <button
+                            type="button"
+                            @click.stop="prev()"
+                            aria-label="Foto sebelumnya"
+                            class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center text-lg font-bold shadow-md transition cursor-pointer"
+                        >‹</button>
+                        <button
+                            type="button"
+                            @click.stop="next()"
+                            aria-label="Foto berikutnya"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 text-white flex items-center justify-center text-lg font-bold shadow-md transition cursor-pointer"
+                        >›</button>
+                        <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/65 backdrop-blur-sm text-white text-xs font-semibold tabular-nums">
+                            <span x-text="(activeIndex + 1) + ' / ' + images.length"></span>
+                        </div>
+                    @endif
                 </div>
+
+                @if(count($galleryImages) > 1)
+                    <div class="grid grid-cols-3 gap-3">
+                        @foreach($galleryImages as $idx => $imgUrl)
+                            <button
+                                type="button"
+                                @click="activeIndex = {{ $idx }}"
+                                :class="activeIndex === {{ $idx }} ? 'ring-2 ring-amber-500 opacity-100' : 'opacity-70 hover:opacity-100'"
+                                class="rounded-2xl overflow-hidden aspect-[16/10] transition cursor-pointer focus:outline-none shadow-sm"
+                            >
+                                <img
+                                    src="{{ $imgUrl }}"
+                                    alt="{{ $room->name }} - Foto {{ $idx + 1 }}"
+                                    class="w-full h-full object-cover"
+                                    loading="lazy"
+                                >
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
+
+                {{-- Lightbox Preview Layar Penuh --}}
+                <div
+                    x-show="lightboxOpen"
+                    x-transition.opacity
+                    @click="lightboxOpen = false"
+                    class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+                    style="display: none;"
+                >
+                    <button
+                        type="button"
+                        @click="lightboxOpen = false"
+                        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-lg font-bold flex items-center justify-center cursor-pointer"
+                    >✕</button>
+                    @if(count($galleryImages) > 1)
+                        <button
+                            type="button"
+                            @click.stop="prev()"
+                            class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center cursor-pointer"
+                        >‹</button>
+                        <button
+                            type="button"
+                            @click.stop="next()"
+                            class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl font-bold flex items-center justify-center cursor-pointer"
+                        >›</button>
+                    @endif
+                    <img
+                        :src="images[activeIndex]"
+                        alt="{{ $room->name }}"
+                        @click.stop
+                        class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl"
+                    >
+                </div>
+
                 @if($room->virtualTourScene)
                     <div class="hotel-surface rounded-2xl p-4 flex items-center justify-between gap-4">
                         <div class="text-xs">

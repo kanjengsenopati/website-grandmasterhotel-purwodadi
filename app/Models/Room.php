@@ -37,6 +37,31 @@ class Room extends Model
             return 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80';
         }
 
-        return Str::startsWith($path, ['http://', 'https://', '/']) ? $path : asset('storage/' . ltrim($path, '/'));
+        return $this->resolveImageUrl($path);
+    }
+
+    /**
+     * Mengembalikan seluruh URL foto kamar sesuai urutan unggahan di Admin Panel.
+     *
+     * @return list<string>
+     */
+    public function getGalleryImagesAttribute(): array
+    {
+        $paths = collect($this->images ?? [])
+            ->filter(fn ($path) => is_string($path) && trim($path) !== '')
+            ->values();
+
+        if ($paths->isEmpty()) {
+            return [$this->cover_image];
+        }
+
+        return $paths->map(fn (string $path): string => $this->resolveImageUrl($path))->all();
+    }
+
+    private function resolveImageUrl(string $path): string
+    {
+        return Str::startsWith($path, ['http://', 'https://', '/'])
+            ? $path
+            : asset('storage/' . ltrim($path, '/'));
     }
 }
